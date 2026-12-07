@@ -1,9 +1,9 @@
 # Connect and sync chats to MemoryHub
 
-Historical Claude Code transcript (project folder C:/Suraj/Work/Playground/LiftFlex). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
+Historical Claude Code transcript (project folder C:\Suraj\Work\Playground\LiftFlex). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 749022a6-3bcf-487c-a6d3-c92275ded530
-Last saved: 2026-12-07 22:22
+Last saved: 2026-12-07 22:25
 
 ## User
 
@@ -215,4 +215,44 @@ Backend, MCP tools, hooks and installer are in place. Now updating the web UI: s
 ## Assistant
 
 All 8 new tests pass. Fixing a small file-handle leak, then running the full suite.
+
+---
+
+## Assistant
+
+Everything checks out. Next, the README.
+
+---
+
+## Assistant
+
+All four enhancements and the token-metrics periods are built and installed on your machine in full mode. All 26 tests pass.
+
+**1. Folders.** Assistants can now create folders through MCP, but only when no existing folder fits and several notes will share it. The folder pickers show **Your folders** and **Assistant folders** as separate groups.
+
+**2. Installer.** Run [Install-MemoryHub.cmd](C:/Users/Suraj/Documents/Codex/2026-12-07/memoryhub-python/work/MemoryHub-v03/Install-MemoryHub.cmd) and choose a mode:
+- **full:** assistants read context from MemoryHub and every Claude Code chat is saved.
+- **write:** chats are saved, but assistants aren't told to search MemoryHub first.
+- **read:** assistants search MemoryHub, but nothing is saved.
+- **off:** removes MemoryHub from Claude Code and Codex.
+
+It sets up Claude Code and Codex, and backs up every file it edits as `*.memoryhub-backup`. I ran it here in full mode. The Claude Code connection shows as connected, the session-start check passes, and the old hook scripts were removed. Codex chats still aren't saved automatically.
+
+**3. Graph.** It had no connections because it only drew `[[wikilinks]]`, and the saved chats contain none. It now also connects:
+- chats where one was started from another (recorded when a chat is saved)
+- chats that mention another chat's ID
+- the two most similar notes for each note
+
+Your vault now shows 30 connections: 27 similarity links, 2 started-from links and 1 ID mention. Some similarity links may pair chats that aren't really related.
+
+**4. Schedules.** A new **Connections → Schedules** card sets how often the semantic index rebuilds and how often Git sync runs. I set rebuilding to every 24 hours and Git sync to every 30 minutes. Git sync was every minute before, so tell me if you want that back. These jobs only run while the MemoryHub app is open unless you add the Windows task.
+
+**Token metrics.** You can view them for today, the last 7 days, the last 30 days or all time. A History table groups savings by day, week or month. Only "all time" includes searches from before this update.
+
+The [README](C:/Users/Suraj/Documents/Codex/2026-12-07/memoryhub-python/work/MemoryHub-v03/README.md) is updated for v0.6.
+
+**What you need to do:**
+- Restart `Start-MemoryHub.cmd` so the app loads the new code. It isn't running right now.
+- Start new Claude Code and Codex sessions so they pick up the new settings.
+- `vault/pages` has 73 empty `tmp*` files left over from saving. They're harmless, and I can delete them if you want.
 
