@@ -1,0 +1,3 @@
+# MemoryHub GitHub auto-sync
+
+MemoryHub v0.5 saves a GitHub repository URL per vault. Saving the URL for the first time enables auto-sync and wakes a background worker. The worker checks every minute while the web app is running. Connections includes Sync now, auto-sync status, and a switch that persists when turned off. Sync commits Markdown pages and folder metadata. It requires a matching Git origin if one already exists.
