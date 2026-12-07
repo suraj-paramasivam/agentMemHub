@@ -1,9 +1,9 @@
 # Memoryhub MCP installation
 
-Historical Claude Code transcript (LiftFlex project, C:/Suraj/Work/Playground/LiftFlex). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted.
+Historical Claude Code transcript (project folder C:/Suraj/Work/Playground/LiftFlex). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 25cb2927-56e8-45ad-988a-a37f9b28d7db
-Dates: 2026-12-07
+Last saved: 2026-12-07 22:22
 
 ## User
 

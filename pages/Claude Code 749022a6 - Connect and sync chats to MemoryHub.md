@@ -3,7 +3,7 @@
 Historical Claude Code transcript (project folder C:/Suraj/Work/Playground/LiftFlex). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 749022a6-3bcf-487c-a6d3-c92275ded530
-Last saved: 2026-12-07 22:08
+Last saved: 2026-12-07 22:22
 
 ## User
 
@@ -127,4 +127,92 @@ New chats still aren't saved to MemoryHub when they end, so the notes will slowl
 ## User
 
 Yes, auto-save them
+
+---
+
+## Assistant
+
+Auto-save works in testing; I've registered the hooks and am validating the settings file and updating your instructions.
+
+---
+
+## Assistant
+
+New chats will now save themselves to MemoryHub. This starts in your next new session, because settings load when a session starts.
+
+**How it works:**
+- **When it saves:**
+  - After each of my replies, at most once every 2 minutes per chat. It runs in the background, so replies aren't slowed down.
+  - Again when a session ends, so the last few messages aren't missed.
+- **What it saves:** the same as the notes from before: your messages and my replies, with tool calls and their output left out. Gemini, OpenAI, Anthropic, GitHub and Slack API keys are replaced with `[REDACTED API KEY]`. Passwords are only caught if they look like one of those keys, so it's still best not to paste them into chat.
+- **No duplicates:** each chat keeps one note, "Claude Code <id> - <title>", which is updated each time. If a chat's title changes later, the note keeps its first name rather than creating a second note.
+- **No token cost:** saving runs on your machine without me, so it doesn't use tokens.
+
+**Tested:** I ran it on this chat and on your largest LiftFlex chat (about 40 MB). Each took about a second and updated the existing note without creating a duplicate. Running it again straight away skipped the save as intended.
+
+**Where things live:**
+- The save script is `C:\Users\Suraj\.claude\hooks\memoryhub_autosave.py`.
+- It's registered in `C:\Users\Suraj\.claude\settings.json`, next to the startup check.
+- I also added a line to `C:\Users\Suraj\.claude\CLAUDE.md` saying chats save themselves, so I won't save them by hand.
+
+If MemoryHub is down, a save fails without interrupting your chat, and the next save catches up. The startup check will still warn you at the start of each session.
+
+---
+
+## User
+
+make the following enhancements:
+
+1. enable folder creation in mcp and let the llm decide if it needs to create a separate folder. Show user folders and llm created folders separately
+2. create a memoryhub installer and provide an option to the user to pass every chat through memoryhub, or allow only writes to the hub or do only read context from the hub
+3. The knowledge graph is not having any connections, can you check and see if anything is wrong here ? There are multiple chats which were part of same conversation that can be connected. Recheck this
+4. Allow users an option to schedule semantic index build, sync to git
+
+---
+
+## Assistant
+
+Baseline is clean (18 tests pass, backup made). Now checking how related chats can be detected before I write the graph fix.
+
+---
+
+## Assistant
+
+Got it. I'll add daily, weekly, monthly and all-time views to Token metrics too. Right now I'm making the semantic index save to disk so a scheduled build is picked up by MemoryHub.
+
+---
+
+## Assistant
+
+Fixing a typo I introduced in core.py, then checking the MCP tools for each mode.
+
+---
+
+## Assistant
+
+Shell quoting is getting in the way, so I'll use the Edit tool instead.
+
+---
+
+## Assistant
+
+Core changes pass the existing tests. Now moving the hooks into the MemoryHub folder so the installer can manage them, and making auto-save record which chat a chat was started from.
+
+---
+
+## Assistant
+
+The installer works in a fake home folder. Two fixes before I run it for real: it was changing Windows line endings in your Codex config, and it duplicated Codex's existing MemoryHub section.
+
+---
+
+## Assistant
+
+Backend, MCP tools, hooks and installer are in place. Now updating the web UI: separate folder groups, a graph legend with link types, metrics periods and schedule controls.
+
+---
+
+## Assistant
+
+All 8 new tests pass. Fixing a small file-handle leak, then running the full suite.
 

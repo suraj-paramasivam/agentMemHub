@@ -1,8 +1,9 @@
 # Sellbird startup
 
-Historical Claude Code transcript (project folder C:/Suraj/Work/Playground/harvey). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted.
+Historical Claude Code transcript (project folder C:/Suraj/Work/Playground/harvey). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 437cbfe5-26df-40a7-ac88-23df4dca8fef
+Last saved: 2026-12-07 22:22
 
 ## User
 

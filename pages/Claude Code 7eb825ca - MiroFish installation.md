@@ -1,8 +1,9 @@
 # MiroFish installation
 
-Historical Claude Code transcript (project folder C:/Suraj/Work/Playground/All_Claude_Code_Misc). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted.
+Historical Claude Code transcript (project folder C:/Suraj/Work/Playground/All-Claude-Code-Misc). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 7eb825ca-7342-4fa6-bacd-8bf8b4ea32db
+Last saved: 2026-12-07 22:22
 
 ## User
 
