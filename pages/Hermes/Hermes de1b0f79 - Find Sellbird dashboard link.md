@@ -6,7 +6,7 @@ Session ID: local-4c826470cb41ad7f11ec3b24a1c68730e245213e749f44f30ab9841dde1b0f
 Source: local
 Model: gpt-6-sol
 Started: 2026-12-08 19:37
-Last saved: 2026-12-08 20:25
+Last saved: 2026-12-08 21:40
 
 ## User
 
@@ -79,4 +79,18 @@ whatever was to be sent before today, go ahead and send those emails on sellbird
 I checked Sellbird and your MemoryHub notes. **101 approved emails were scheduled before today**; another **62 are scheduled for today**. Sending is now marked active, but the outreach loop is stopped.
 
 Starting the normal loop would work through the queue under its send caps and could send today’s 62 as well. **Do you want me to send only the 101 overdue emails, excluding today’s 62?** I haven’t sent anything yet.
+
+---
+
+## User
+
+send 101 and 62 for today
+
+---
+
+## Assistant
+
+Sellbird is running and sending the approved queue. **8 emails have been sent; 155 remain approved and queued.** I verified the outreach process is still running and the sending pause is off.
+
+I can’t truthfully say all 163 went out today: Sellbird enforces a **50-per-day cap** and works in 15-minute cycles. I’ve left the loop running to continue under those limits. The computer needs to stay on for it to keep sending.
 

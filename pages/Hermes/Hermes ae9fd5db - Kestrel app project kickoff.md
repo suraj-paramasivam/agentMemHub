@@ -6,7 +6,7 @@ Session ID: local-2f4f7299b51de44972d650838715f0974e1cf7f059b024172c8f5c47ae9fd5
 Source: local
 Model: gpt-6-sol
 Started: 2026-12-08 16:40
-Last saved: 2026-12-08 20:53
+Last saved: 2026-12-08 21:41
 
 ## User
 
@@ -856,4 +856,20 @@ The Android debug build completed successfully, and I verified the APK exists:
 MEDIA:C:/Users/Suraj/Projects/kestrel/android/app/build/outputs/apk/debug/app-debug.apk
 
 This confirms the native build, not a working Google login. Google sign-in still needs the Firebase console setup and OAuth client ID described in `README.md`.
+
+---
+
+## User
+
+whats the status ?
+
+---
+
+## Assistant
+
+**Kestrel status:** Micro kingdoms and detailed Firebase storage are implemented. The Android **emulator** debug APK built successfully; 26 unit tests and 12 Firestore emulator tests pass. Firestore rules are deployed and were read back from Firebase. I checked the Kestrel context in MemoryHub.
+
+**Still blocked:** Google sign-in is coded but not usable yet. The Google provider needs enabling in your Firebase console, then the web OAuth client ID and refreshed native config files must be added. The current Android config has no OAuth clients, and there is no local OAuth ID configured. It has not been tested with a real Google account. iOS also remains unbuilt on Windows. The project changes are uncommitted.
+
+APK: MEDIA:C:/Users/Suraj/Projects/kestrel/android/app/build/outputs/apk/debug/app-debug.apk
 
