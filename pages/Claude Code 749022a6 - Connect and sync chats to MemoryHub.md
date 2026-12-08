@@ -3,7 +3,7 @@
 Historical Claude Code transcript (project folder C:\Suraj\Work\Playground\LiftFlex). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 749022a6-3bcf-487c-a6d3-c92275ded530
-Last saved: 2026-12-08 06:10
+Last saved: 2026-12-08 06:17
 
 ## User
 
@@ -275,4 +275,72 @@ To remove the task later, run:
 ```powershell
 schtasks /Delete /TN "MemoryHub maintenance" /F
 ```
+
+---
+
+## User
+
+bake this into the code as well, so that this windows maintenance task can be packaged into a single app
+
+---
+
+## Assistant
+
+I'm moving the Windows task setup into the app's own code. Next I'll add one `memoryhub` entry point and an on/off switch in the app.
+
+---
+
+## Assistant
+
+The app now has a background-jobs switch. Next I'll update the launcher scripts, add the build script and test it.
+
+---
+
+## Assistant
+
+Fixing a broken line in the new test, then running the suite again.
+
+---
+
+## Assistant
+
+All 31 tests pass. Now I'm rerunning the real installer, which recreates the task and points everything at the new entry point.
+
+---
+
+## Assistant
+
+All working. Last step: updating the README.
+
+---
+
+## Assistant
+
+The Windows maintenance task is now part of MemoryHub's own code instead of a separate script. MemoryHub is one program you can package as an .exe, but I haven't built the .exe yet. All 31 tests pass.
+
+**One program.** [memoryhub.py](C:/Users/Suraj/Documents/Codex/2026-12-07/memoryhub-python/work/MemoryHub-v03/memoryhub.py) is now the single entry point for everything:
+- `memoryhub`: opens the app
+- `memoryhub install`: connects Claude Code and Codex
+- `memoryhub background on|off|status`: the Windows task
+- `memoryhub maintenance`, `memoryhub mcp`, `memoryhub hook check|autosave`
+
+Start-MemoryHub.cmd and Install-MemoryHub.cmd now use it. The Windows task, Claude Code, Codex and the hooks all point at it too. The old `Run-Maintenance.cmd` is gone.
+
+**Switch in the app.** **Connections → Schedules** has a new checkbox, **Keep running when MemoryHub is closed**. It creates or removes the task and shows when it last ran and when it runs next.
+
+**Packaging.** [Build-MemoryHub.cmd](C:/Users/Suraj/Documents/Codex/2026-12-07/memoryhub-python/work/MemoryHub-v03/Build-MemoryHub.cmd) builds two files: `MemoryHub.exe`, and `MemoryHub-Background.exe`, a copy without a console window so the task doesn't flash a window every 15 minutes.
+
+**One problem I caused and fixed.** The installer tests briefly deleted your real Windows task. The tests use a throwaway vault, but the installer removed the task whatever vault it belonged to. It now only removes the task for its own vault, and a test covers that.
+
+I then reinstalled in full mode, which recreated the task. A test run finished without errors, and the task now runs every 15 minutes.
+
+Building the .exe needs one download: PyInstaller from PyPI, a few MB. It goes into a private `.build-venv` folder, so your conda Python isn't changed. The build also bundles scikit-learn, so each .exe will probably be over 100 MB. After building, run `MemoryHub.exe install` once so everything uses the .exe.
+
+The [README](C:/Users/Suraj/Documents/Codex/2026-12-07/memoryhub-python/work/MemoryHub-v03/README.md) covers all of this. Restart the MemoryHub app and start new Claude Code and Codex sessions to load the changes.
+
+---
+
+## User
+
+the folder structure should be maintained even when storing it to github. Make sure it is the same on windows as well.
 
