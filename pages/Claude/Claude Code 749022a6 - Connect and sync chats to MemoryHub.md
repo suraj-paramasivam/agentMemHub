@@ -3,7 +3,7 @@
 Historical Claude Code transcript (project folder C:\Suraj\Work\Playground\LiftFlex). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 749022a6-3bcf-487c-a6d3-c92275ded530
-Last saved: 2026-12-08 06:48
+Last saved: 2026-12-08 07:16
 
 ## User
 
@@ -590,4 +590,38 @@ MemoryHub is running again and shows all 47 pages, and the .exe is built and in 
 - A quick test run also opened an extra browser tab on port 8798. That copy has stopped, so you can close that tab.
 
 Start new Claude Code and Codex sessions so they switch to the .exe. Older chat sessions keep their old MCP servers until you close them. The `README` covers the build steps.
+
+---
+
+## User
+
+zip up this file and get it ready to be sent via email
+
+---
+
+## Assistant
+
+Now testing the zip from a fresh unpacked copy.
+
+---
+
+## Assistant
+
+The zip is ready to attach: `MemoryHub-v0.8-source.zip`, 60 KB, in `C:\Users\Suraj\Documents\Codex\2026-12-07\memoryhub-python\work\`. I've also sent it to you here. Unpacked on its own, all 34 tests pass. Nothing has been emailed.
+
+**What's in it:** a `MemoryHub-v0.8` folder with the program code, the app page, the hook scripts, the tests, the README and the four `.cmd` launchers.
+
+**What I left out:**
+- your `vault` folder, with all your notes and chats
+- your GitHub and schedule settings
+- the `pages-backup-2026-12-08` copy
+- the built `.exe` files and the build files
+
+**Personal details:** I replaced your conda Python path in the launchers and the README. I also checked every file for your name, your GitHub account and your user folder path, and found none.
+
+**For the person you send it to:**
+- **Python:** Python 3.10 or later, plus scikit-learn for the semantic index.
+- **Starting it:** `Start-MemoryHub.cmd` opens the app, and `Install-MemoryHub.cmd` connects Claude Code and Codex. Both use the Windows Python launcher, or a Python named in the `MEMORYHUB_PYTHON` environment variable.
+- **The .exe:** `Build-MemoryHub.cmd` makes their own `MemoryHub.exe`.
+- **Their vault:** they start with an empty one.
 
