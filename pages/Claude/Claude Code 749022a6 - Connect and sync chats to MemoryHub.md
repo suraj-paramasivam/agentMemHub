@@ -3,7 +3,7 @@
 Historical Claude Code transcript (project folder C:\Suraj\Work\Playground\LiftFlex). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 749022a6-3bcf-487c-a6d3-c92275ded530
-Last saved: 2026-12-08 06:21
+Last saved: 2026-12-08 06:48
 
 ## User
 
@@ -401,4 +401,193 @@ GitHub has the same `Claude`, `ChatGPT` and `Codex` folders. Git recorded the ch
 A copy of your notes from before the move is in `pages-backup-2026-12-08` in the MemoryHub folder. Git history also has the old layout. You can delete the copy once you're happy with the result.
 
 Restart the MemoryHub app to load the change. The `README` is updated for this version, v0.8.
+
+---
+
+## User
+
+group all unknown or temp pages into a unknown folder
+
+---
+
+## Assistant
+
+Another MemoryHub process still running the old code just recreated `pages/2026-12-08.md` outside the folders and synced it. Checking.
+
+---
+
+## Assistant
+
+Your unfiled notes and temp files are now in an `Unknown` folder, on disk and on GitHub. But four old copies of the app are still running and could put notes back outside the folders.
+
+**In the `Unknown` folder now:**
+- **Notes:** the 4 that were unfiled. That's the two daily journals (2026-12-07 and 2026-12-08), "MemoryHub GitHub auto-sync" and "MemoryHub v0.4 folders and token metrics".
+- **Temp files:** all 73 empty `tmp…` files. They were all created between 21:41 and 21:50 yesterday, and no new ones have appeared since.
+
+**On GitHub,** `pages` now contains only the `Claude`, `ChatGPT`, `Codex` and `Unknown` folders. Only 36 of the temp files were ever on GitHub, because an older version committed them, and those are now in `Unknown` there too. The other 37 are only on your computer, since sync doesn't upload anything that isn't a note.
+
+**A problem along the way:** right after the move, one of the old app copies wrote today's journal back to the top of `pages` and synced it. That copy held only the heading, the same as the one in `Unknown`. I moved it to `vault/trash/duplicate-root-2026-12-08.md` and synced again.
+
+There are four app copies, started between 21:33 and 21:58 yesterday. Three MCP servers from older chat sessions are also still running the old code. If any of them saves a note, it lands outside the folders; the new code still finds it, but it shows as unfiled. Closing those chat sessions ends their MCP servers.
+
+Should I stop the four old app processes now so you can restart MemoryHub on the new code, or will you restart it yourself?
+
+---
+
+## User
+
+Yes, stop them
+
+---
+
+## Assistant
+
+I stopped the four old app processes, so MemoryHub isn't open right now. Run `Start-MemoryHub.cmd` to open it with the new code.
+
+`vault/pages` now holds only the `Claude`, `ChatGPT`, `Codex` and `Unknown` folders, with no loose notes. The only change waiting to sync is this chat's own note, saved automatically into `Claude`. It will go to GitHub with the next scheduled sync.
+
+Three MCP servers from older chat sessions are still running the old code. I left them alone because they belong to chat sessions that may still be open. They close when you close those sessions. Until then, anything one of them saves lands outside the folders, though MemoryHub still finds it.
+
+---
+
+## User
+
+i cant see anything on memoryhub, can you check. None of the pages are visible.  and then build the exe
+
+---
+
+## Assistant
+
+The app isn't running at the moment. A browser tab left open from before I stopped the old copies would show nothing. I'll start the new code on a test port and look at it in the browser pane.
+
+---
+
+## Assistant
+
+The build is running in the background. It installs PyInstaller, then packages both .exe files, which usually takes a few minutes.
+
+---
+
+## User
+
+
+
+---
+
+## Assistant
+
+The build didn't start: `cmd` was looking in the wrong folder for the script. Running it again with its full path.
+
+---
+
+## Assistant
+
+The build is running again in the background, this time from the right folder.
+
+---
+
+## User
+
+
+
+---
+
+## Assistant
+
+The rebuild is running in a clean environment. It downloads PyInstaller, numpy and scikit-learn first, so it'll take a few minutes.
+
+---
+
+## User
+
+
+
+---
+
+## Assistant
+
+Both .exe files are built, 54 MB each. Testing them before switching anything over.
+
+---
+
+## Assistant
+
+Fixing one path in the build script (a backslash got mangled), then rebuilding.
+
+---
+
+## Assistant
+
+The rebuild is running in the background with the DLL fix. I'll test the .exe again when it finishes.
+
+---
+
+## User
+
+
+
+---
+
+## Assistant
+
+Adding conda's folder to the search path didn't fix it: the .exe still can't load `sqlite3`. I'm rebuilding again, this time bundling those DLLs into the .exe directly.
+
+---
+
+## User
+
+
+
+---
+
+## Assistant
+
+The .exe files still have their 6:37 timestamps, so that build didn't actually produce new ones. Checking the log.
+
+---
+
+## Assistant
+
+A clean build is running in the background, this time bundling the DLLs directly.
+
+---
+
+## User
+
+
+
+---
+
+## Assistant
+
+The app started but isn't listening on its port. Running it directly to see its output.
+
+---
+
+## Assistant
+
+It's up on port 8765; my earlier port check just missed it. Checking the pages in the browser pane.
+
+---
+
+## Assistant
+
+MemoryHub is running again and shows all 47 pages, and the .exe is built and in use.
+
+**Why you saw nothing:** the app wasn't running at all. When I stopped the four old copies, any browser tab you had open stayed on screen but had nothing behind it to load pages from. The new code was fine; I checked it before building.
+
+**The .exe:** `MemoryHub.exe` and `MemoryHub-Background.exe`, about 58 MB each, are in the MemoryHub folder. The first build ran but crashed whenever it touched your notes: it was missing some DLLs that conda keeps in a separate folder. The build now copies them in, through a new script, `build_exe.py`. I tested the finished .exe on your real vault:
+- the app opens and lists your pages
+- it rebuilt the search index for all 47 notes
+- it works as the MCP server and returned search results
+- the session-start check passes
+- the background task ran it successfully
+
+**What changed on your machine:**
+- Claude Code, Codex, the hooks and the Windows task now use the .exe instead of Python.
+- `Start-MemoryHub.cmd` and `Install-MemoryHub.cmd` use the .exe whenever it's there.
+- The app is running on port 8765, in a console window I opened with `Start-MemoryHub.cmd`.
+- A quick test run also opened an extra browser tab on port 8798. That copy has stopped, so you can close that tab.
+
+Start new Claude Code and Codex sessions so they switch to the .exe. Older chat sessions keep their old MCP servers until you close them. The `README` covers the build steps.
 
