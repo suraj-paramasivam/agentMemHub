@@ -1,0 +1,3 @@
+# MemoryHub token usage recheck
+
+The vault showed 5,764 estimated excerpt tokens for 10 MCP searches at the time of review. The dashboard compared excerpts with full matched pages and excluded instructions, tool overhead, full-note reads and provider usage, so it could not establish net savings. Updated source defaults: two excerpts, 1,000 UTF-8 bytes; explicit bigger budgets still work. Dashboard now labels the comparison as a full-page baseline.

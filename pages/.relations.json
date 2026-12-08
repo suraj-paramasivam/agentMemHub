@@ -11,6 +11,12 @@
       "b": "Claude Code 329ed3b1 - Render a small scene with vork",
       "kind": "started",
       "reason": "Session was started from the other chat"
+    },
+    {
+      "a": "MemoryHub token usage recheck",
+      "b": "MemoryHub v0.4 folders and token metrics",
+      "kind": "same project",
+      "reason": ""
     }
   ]
 }
