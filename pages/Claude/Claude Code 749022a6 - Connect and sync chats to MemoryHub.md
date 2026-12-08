@@ -3,7 +3,7 @@
 Historical Claude Code transcript (project folder C:\Suraj\Work\Playground\LiftFlex). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 749022a6-3bcf-487c-a6d3-c92275ded530
-Last saved: 2026-12-08 06:17
+Last saved: 2026-12-08 06:21
 
 ## User
 
@@ -343,4 +343,62 @@ The [README](C:/Users/Suraj/Documents/Codex/2026-12-07/memoryhub-python/work/Mem
 ## User
 
 the folder structure should be maintained even when storing it to github. Make sure it is the same on windows as well.
+
+---
+
+## Assistant
+
+Existing tests pass. Adding tests for the move to folders and for folders reaching the remote repository.
+
+---
+
+## Assistant
+
+The test's purpose is that only notes and folder files are committed, not stray files. I'll update its expected list to include the folder files.
+
+---
+
+## Assistant
+
+All 34 tests pass. Next I'll back up your real vault, then move its notes into folders.
+
+---
+
+## Assistant
+
+The vault now has `Claude` (22), `ChatGPT` (16) and `Codex` (5) folders, with 4 unfiled notes. Now syncing to GitHub, which auto-sync would do within 30 minutes anyway.
+
+---
+
+## Assistant
+
+The push worked: GitHub now has the same `Claude`, `ChatGPT` and `Codex` folders, and the notes were committed as moves, with no content changes. Last step is the README.
+
+---
+
+## Assistant
+
+Your folders are now the same in File Explorer and on GitHub. All 34 tests pass, and the change is already pushed to your repository.
+
+Before this, folders existed only as a list inside MemoryHub, and every note sat loose in `vault/pages`. Now each note is stored in its folder's real directory, for example `vault/pages/Claude/Claude Code 749022a6 - ….md`. Git and GitHub therefore show exactly that structure.
+
+**Your vault now:**
+- `Claude`: 22 notes
+- `ChatGPT`: 16 notes
+- `Codex`: 5 notes
+- 4 unfiled notes (the two daily journals and two MemoryHub notes) stay directly in `pages`
+
+GitHub has the same `Claude`, `ChatGPT` and `Codex` folders. Git recorded the change as file moves, so no note content changed.
+
+**How it behaves from now on:**
+- **Moving a note** (in the app, or by an assistant) moves the actual file.
+- **New chats** that are saved automatically go straight into their folder.
+- **A folder you create in File Explorer** shows up in the app as one of your folders.
+- **Empty folders** still appear on GitHub, because each holds a small `.gitkeep` file.
+- **A second computer** that clones the repository gets the same folders.
+- **Note names** stay unique across folders, so links between notes still work without a folder name.
+
+A copy of your notes from before the move is in `pages-backup-2026-12-08` in the MemoryHub folder. Git history also has the old layout. You can delete the copy once you're happy with the result.
+
+Restart the MemoryHub app to load the change. The `README` is updated for this version, v0.8.
 

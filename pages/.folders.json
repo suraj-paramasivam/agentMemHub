@@ -2,7 +2,8 @@
   "folders": [
     "Claude",
     "Codex",
-    "ChatGPT"
+    "ChatGPT",
+    "Unknown"
   ],
   "llm_folders": [],
   "layout": 2
