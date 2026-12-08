@@ -1,0 +1,16 @@
+{
+  "relations": [
+    {
+      "a": "Claude Code 7eb825ca - MiroFish installation",
+      "b": "Claude Code d248c842 - Overhaul ZenDo Android app UI",
+      "kind": "started",
+      "reason": "Session was started from the other chat"
+    },
+    {
+      "a": "Claude Code 6bb44049 - Harvey startup",
+      "b": "Claude Code 329ed3b1 - Render a small scene with vork",
+      "kind": "started",
+      "reason": "Session was started from the other chat"
+    }
+  ]
+}
