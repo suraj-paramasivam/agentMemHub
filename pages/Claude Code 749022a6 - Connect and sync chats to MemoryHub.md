@@ -3,7 +3,7 @@
 Historical Claude Code transcript (project folder C:\Suraj\Work\Playground\LiftFlex). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 749022a6-3bcf-487c-a6d3-c92275ded530
-Last saved: 2026-12-07 22:25
+Last saved: 2026-12-08 06:10
 
 ## User
 
@@ -255,4 +255,24 @@ The [README](C:/Users/Suraj/Documents/Codex/2026-12-07/memoryhub-python/work/Mem
 - Restart `Start-MemoryHub.cmd` so the app loads the new code. It isn't running right now.
 - Start new Claude Code and Codex sessions so they pick up the new settings.
 - `vault/pages` has 73 empty `tmp*` files left over from saving. They're harmless, and I can delete them if you want.
+
+---
+
+## User
+
+Yes, create it
+
+---
+
+## Assistant
+
+I created the Windows task "MemoryHub maintenance". It checks every 15 minutes whether the index rebuild or Git sync is due, even when the MemoryHub app is closed.
+
+I ran it once to test it. It finished without errors, and that run synced the vault to GitHub. The semantic index will next rebuild about 24 hours after the last build. You can change either interval in **Connections → Schedules** or with `maintenance.py`.
+
+To remove the task later, run:
+
+```powershell
+schtasks /Delete /TN "MemoryHub maintenance" /F
+```
 
