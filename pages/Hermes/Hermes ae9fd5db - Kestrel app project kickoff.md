@@ -6,7 +6,7 @@ Session ID: local-2f4f7299b51de44972d650838715f0974e1cf7f059b024172c8f5c47ae9fd5
 Source: local
 Model: gpt-6-sol
 Started: 2026-12-08 16:40
-Last saved: 2026-12-08 23:22
+Last saved: 2026-12-09 17:39
 
 ## User
 
@@ -958,4 +958,20 @@ The new **standalone Android release APK** built successfully with the refreshed
 MEDIA:C:/Users/Suraj/Projects/kestrel/android/app/build/outputs/apk/release/app-release.apk
 
 Google sign-in is configured but **not yet verified with a real account**; no device or emulator was connected for that test.
+
+---
+
+## User
+
+what is the current status ?
+
+---
+
+## Assistant
+
+**Current Kestrel status:** I checked MemoryHub and the available build artifacts. The newer Android phone release APK is present (about 49 MB), and a Wear OS release APK is present (about 11 MB). The Garmin companion project exists; I have **not** verified a Garmin device build or watch-to-phone delivery.
+
+Micro kingdoms and detailed Firebase activity storage are implemented. Google sign-in is configured, but a real account sign-in has not been verified. iOS has not been built locally on Windows.
+
+I couldn’t run a fresh Git or test check just now because Hermes’s shell tool reports that Bash is unavailable, so I won’t present the earlier test results as a current run.
 
