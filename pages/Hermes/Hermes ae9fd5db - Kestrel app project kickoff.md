@@ -6,7 +6,7 @@ Session ID: local-2f4f7299b51de44972d650838715f0974e1cf7f059b024172c8f5c47ae9fd5
 Source: local
 Model: gpt-6-sol
 Started: 2026-12-08 16:40
-Last saved: 2026-12-09 17:39
+Last saved: 2026-12-09 18:07
 
 ## User
 
@@ -974,4 +974,21 @@ what is the current status ?
 Micro kingdoms and detailed Firebase activity storage are implemented. Google sign-in is configured, but a real account sign-in has not been verified. iOS has not been built locally on Windows.
 
 I couldn’t run a fresh Git or test check just now because Hermes’s shell tool reports that Bash is unavailable, so I won’t present the earlier test results as a current run.
+
+---
+
+## User
+
+what do you need for garmin app completion
+
+---
+
+## Assistant
+
+From your MemoryHub project notes, the Garmin companion code exists, but it is **not complete or device-verified**. I need two things from you:
+
+1. **Your exact Garmin watch model.** Sign in to the **Connect IQ SDK Manager** on this PC and download that model’s device profile. Without a profile, the device-targeted build and simulator tests cannot run.
+2. **For end-to-end testing:** a watch paired with an Android phone running Garmin Connect and Kestrel. That’s needed to verify GPS, heart rate, FIT recording, and workout delivery to the phone—not just compilation.
+
+Tell me the model first. Don’t send Garmin credentials here; sign in through the SDK Manager yourself.
 
