@@ -6,7 +6,7 @@ Session ID: local-e1a1a6bb8037abbd2b411497535c6068073e999b8a495bf5cb5046ac01868c
 Source: local
 Model: gpt-6-sol
 Started: 2026-12-08 16:48
-Last saved: 2026-12-10 21:24
+Last saved: 2026-12-10 22:33
 
 ## User
 
@@ -223,4 +223,18 @@ monitor my upload to google drive and let me know when the upload is completed
 From your MemoryHub notes, I checked your active Google Drive tab. The upload is still running; Drive shows **“Uploading 58 items”** with roughly **3 hours 14 minutes remaining**.
 
 I’ve set a watcher to check that same Chrome tab every 10 minutes without interrupting the upload. I’ll notify you here when Drive confirms it’s complete, or if it reports an error. Keep that Chrome tab open.
+
+---
+
+## User
+
+is memoryhub good to save tokens
+
+---
+
+## Assistant
+
+**Yes, potentially—but net savings haven’t been measured.** MemoryHub helps when I retrieve a short, relevant excerpt instead of loading a long past conversation. Its default search is bounded to two excerpts and 1,000 UTF-8 bytes.
+
+Your MemoryHub notes also flag the trade-off: searches, full-note reads, tool calls and the standing instruction to check MemoryHub all use tokens. The dashboard compares excerpts with full pages, but that isn’t a complete token-cost comparison. For a simple question, searching first may cost more than it saves; for work that depends on substantial past context, it’s more likely to help.
 
