@@ -6,7 +6,7 @@ Session ID: local-4c826470cb41ad7f11ec3b24a1c68730e245213e749f44f30ab9841dde1b0f
 Source: local
 Model: gpt-6-sol
 Started: 2026-12-08 19:37
-Last saved: 2026-12-08 21:40
+Last saved: 2026-12-09 22:12
 
 ## User
 
@@ -93,4 +93,30 @@ send 101 and 62 for today
 Sellbird is running and sending the approved queue. **8 emails have been sent; 155 remain approved and queued.** I verified the outreach process is still running and the sending pause is off.
 
 I can’t truthfully say all 163 went out today: Sellbird enforces a **50-per-day cap** and works in 15-minute cycles. I’ve left the loop running to continue under those limits. The computer needs to stay on for it to keep sending.
+
+---
+
+## User
+
+start sellbird
+
+---
+
+## Assistant
+
+Sellbird is running again. From your MemoryHub notes I used the existing outreach-loop setup, then verified that its first cycle completed and it is sleeping until the next check.
+
+**47 emails were already sent today; this restart sent none.** Nine cold emails are waiting at today’s warmup cap. Sending is active, but prospecting is paused because the newly found contacts lack verified addresses. This run uses the uncommitted changes on `feat/google-places`.
+
+---
+
+## User
+
+is the background process complete ?
+
+---
+
+## Assistant
+
+No. Sellbird’s background process is **still running**. Its last cycle completed, but the loop has entered quiet hours and is sleeping until the next check. The email queue is not complete; nine cold emails were waiting at today’s warmup cap.
 

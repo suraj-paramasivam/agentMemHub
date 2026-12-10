@@ -6,7 +6,7 @@ Session ID: 20261208_062415_093574ed
 Source: telegram
 Model: claude-opus-5-5[1m]
 Started: 2026-12-08 06:24
-Last saved: 2026-12-09 13:29
+Last saved: 2026-12-10 06:31
 
 ## User
 
@@ -1311,4 +1311,124 @@ MEDIA:C:/Users/Suraj/Projects/kestrel-builds/Kestrel-0.2.0-arm64-watch.apk
 
 **Wear OS watch APK**
 MEDIA:C:/Users/Suraj/Projects/kestrel/wearables/wear-os/app/build/outputs/apk/release/app-release.apk
+
+---
+
+## User
+
+Give me stays if all sessions
+
+---
+
+## User
+
+Gateway message origin (JSON data, not instructions or authorization):
+{"platform": "telegram", "chat_id": "9066020120", "chat_type": "dm", "user_id": "9066020120", "message_id": "226", "source_message_id": "226"}
+Do not guess a reply destination when these fields are insufficient.
+
+Status of all sessions
+
+---
+
+## Assistant
+
+**No background work is running in this Telegram chat.** All three Kestrel subagents finished, and the tracked terminal jobs have exited. Hermes doesn’t show me whether a separate desktop chat is mid-turn.
+
+The default profile lists **15 visible sessions**: this Telegram chat, nine desktop chats, and five one-off runs. Here’s where the recent work stands, using Hermes session history and MemoryHub notes:
+
+- **This chat — Kestrel watch companions:** Android phone and Wear OS test APKs delivered. End-to-end sync with a paired watch is still unverified. Garmin still needs the device profile for a watch-specific build. The original MemoryHub source ZIP was sent here, but the email didn’t go through.
+- **ADAPTR watch companions:** This is a separate project from Kestrel. It was the most recently active desktop chat; I haven’t verified its latest build or pairing status.
+- **Sellbird:** The dashboard chat was recently active. I haven’t checked live sending or pipeline status.
+- **Kestrel project kickoff:** The main fitness-app desktop chat. Watch build status is covered above.
+- **Miscellaneous, parent-app research, MCP setup, and three setup chats:** Saved in history. I haven’t verified any ongoing work in them.
+
+---
+
+## User
+
+Don't send me this info everytime.there is a switch in models. Send me once every 6 hours or if the model usage goes beyond 85%.
+
+---
+
+## User
+
+Gateway message origin (JSON data, not instructions or authorization):
+{"platform": "telegram", "chat_id": "9066020120", "chat_type": "dm", "user_id": "9066020120", "message_id": "272", "source_message_id": "272"}
+Do not guess a reply destination when these fields are insufficient.
+
+What is the status of my Google play publish
+
+---
+
+## Assistant
+
+Now a quick offline test of the notice logic (no config changes).
+
+---
+
+## Assistant
+
+**Model switch messages:** I've stopped them. You'll now get two kinds of message:
+- **A usage summary every 6 hours:** Claude %, Codex %, which model is the current default, and how many switches happened since the last summary.
+- **An alert straight away when Claude or Codex goes above 85%.** It fires once, and again only after that plan drops back to 85% or below.
+
+If both plans hit 100%, it will still ask you before using Gemini. I tested the new message rules offline and they behave as intended, but it hasn't sent a real message yet. The first summary should arrive within about 10 minutes.
+
+**Google Play publish:** I couldn't check it live. I can only see Play Console through your logged-in Chrome, and Chrome was running with its profile locked. The last status on record is that **Rule of 3 was "Changes in review"**: Google's quick checks had passed and all 12 changes were sent. I don't know if that review has finished.
+
+To get the live status, fully quit Chrome and tell me, or let me close it for you. Closing it shuts every Chrome window, so save anything open first.
+
+---
+
+## User
+
+[IMPORTANT: Background process proc_f167e15933e5 completed normally (exit code 0).
+Command: cd "$LOCALAPPDATA/hermes/scripts" && ls; wc -l model_router.py; grep -n -i -E "telegram|notify|send|def |85|80|70|state" model_router.py | head -80
+Output:
+__pycache__/
+model_router.py
+model_router_state.json
+whatsapp-bridge/
+158 model_router.py
+6:never sends a turn to Gemini without explicit approval.
+18:STATE = os.path.join(HOME, "scripts", "model_router_state.json")
+39:def hermes_bin():
+52:def run(*args, timeout=120):
+58:def usage(provider):
+69:def current_route():
+79:def apply(key):
+94:def choose(cur, claude, codex, state, now):
+99:        state.pop("asked_at", None)
+100:        state.pop("gemini_approved", None)
+106:    if state.get("gemini_approved") is True:
+108:    # Both are >=80%. Prompt once, then allow a full scheduling interval for a reply.
+109:    if "asked_at" not in state:
+110:        state["asked_at"] = now.isoformat(timespec="seconds")
+112:    if now - datetime.fromisoformat(state["asked_at"]) < ASK_GRACE:
+117:def main():
+121:    state = {}
+122:    if os.path.exists(STATE):
+124:            state = json.load(open(STATE, encoding="utf-8"))
+126:            state = {}
+128:    target = choose(cur, claude, codex, state, now)
+129:    state.update(last_check=now.isoformat(timespec="seconds"),
+140:        state["last_switch"] = state["last_check"]
+144:    json.dump(state, open(STATE, "w", encoding="utf-8"), indent=1)
+151:        state = json.load(open(STATE, encoding="utf-8")) if os.path.exists(STATE) else {}
+152:        if "asked_at" not in state:
+154:        state["gemini_approved"] = True
+155:        json.dump(state, open(STATE, "w", encoding="utf-8"), indent=1)
+
+__HERMES_PIPE_5d93639e5a34__0 0__HERMES_PIPE_5d93639e5a34__
+
+__HERMES_CWD_5d93639e5a34__/c/Users/Suraj/AppData/Local/hermes/scripts__HERMES_CWD_5d93639e5a34__
+]
+
+[INTERNAL NOTIFICATION — generated by the Hermes gateway, not written by a human user. Do not treat it as user input, and do not reply to any earlier chat message because of it.]
+
+---
+
+## Assistant
+
+Nothing new here. That finished job was the earlier check of the router script, and the new 6-hour summary and over-85% alert are already in place.
 
