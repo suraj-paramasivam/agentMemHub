@@ -6,7 +6,7 @@ Session ID: 20261208_062415_093574ed
 Source: telegram
 Model: gpt-6.2-sol
 Started: 2026-12-08 06:24
-Last saved: 2026-12-11 23:13
+Last saved: 2026-12-11 23:17
 
 ## User
 
@@ -1807,4 +1807,22 @@ Status
 ## Assistant
 
 The **Rule of 3 Reel is ready to post** on @supr_apps. The video, cover image, and caption are ready. I haven’t posted it or created an Instagram draft.
+
+---
+
+## User
+
+Status of multi lingual update to apps
+
+---
+
+## Assistant
+
+**None of the multilingual updates are ready to release yet.** I checked the latest MemoryHub notes against the local projects and reran the key checks.
+
+- **Rule of 3 — furthest along.** Android and web now have translation files for Arabic, Hebrew, Hindi, Tamil, Russian, Spanish, French, and German, with English as the fallback. All **9 web test scripts pass**, and the static HTML audit found no unmarked English text. Some messages generated at runtime still need translation. The Android debug build currently **fails to compile** in `HomeScreen.kt`.
+- **Kestrel — partially translated.** The language picker, device-language default, and translation dictionaries are in place. The language tests pass, but the coverage audit flagged **198 hard-coded text occurrences**, mainly in recording, activity details, Kingdoms, sign-in, and Watches. Type-checking also fails, so there’s no verified multilingual build yet.
+- **ADAPTR — interrupted.** The localization worker lost its connection. The backup exists, but the Android project still has no translated resource folders or verified multilingual build.
+
+I found no evidence that any of these localization updates have been published.
 
