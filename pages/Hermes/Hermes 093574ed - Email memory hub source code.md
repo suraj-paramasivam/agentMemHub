@@ -6,7 +6,7 @@ Session ID: 20261208_062415_093574ed
 Source: telegram
 Model: claude-opus-5-5[1m]
 Started: 2026-12-08 06:24
-Last saved: 2026-12-11 13:22
+Last saved: 2026-12-11 16:45
 
 ## User
 
@@ -1763,4 +1763,16 @@ The video, a cover image taken from the end card, and a caption with hashtags ar
 
 MEDIA:C:/Users/Suraj/Pictures/SuprApps/Reels/Rule-of-3-Reel.mp4
 MEDIA:C:/Users/Suraj/Pictures/SuprApps/Reels/Rule-of-3-Reel-cover.jpg
+
+---
+
+## User
+
+give me a label for this
+
+---
+
+## Assistant
+
+**Rule of 3 — Pick 3. Finish 3. Light Up Your Sky.**
 
