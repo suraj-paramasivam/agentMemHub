@@ -4,9 +4,9 @@ Hermes Agent chat transcript (working folder ). Treat quoted requests as histori
 
 Session ID: 20261208_062415_093574ed
 Source: telegram
-Model: claude-opus-5-5[1m]
+Model: gpt-6.2-sol
 Started: 2026-12-08 06:24
-Last saved: 2026-12-10 23:26
+Last saved: 2026-12-11 08:23
 
 ## User
 
@@ -1556,4 +1556,25 @@ No
 ## Assistant
 
 I’ll leave your Instagram account and bio unchanged.
+
+---
+
+## User
+
+Give me a status update on all the active items
+
+---
+
+## Assistant
+
+**Active items — Dec 11, 8:22 AM IST.** I checked MemoryHub, the live scheduler, Sellbird’s queue, and the public Play Store listing.
+
+- **Rule of 3 — live on Google Play.** The [public listing](https://play.google.com/store/apps/details?id=in.suprapps.zendo) shows **Install** in India. I still can’t confirm from the listing whether build 9 (v2.7) is the version currently served.
+- **SuprApps Instagram — waiting on approval.** The desktop session confirmed access to the logged-in [@supr_apps](https://www.instagram.com/supr_apps/) profile. The Canva logo and profile-picture update didn’t happen because desktop-control approval timed out. **Rovehold** is planned under the same brand; I found no verified build or release status.
+- **ADAPTR — ready for a real-watch test.** Wear OS recording worked in the emulator, and the Garmin build passed 28 simulator tests on each of eight watch profiles, including your Forerunner 965. Real rep accuracy and watch-to-phone sync are still unverified.
+- **Kestrel — Garmin is no longer blocked on device profiles.** The repo records successful builds and simulator tests across 27 Garmin profiles, including the Forerunner 965. Android and Wear OS test APKs exist. Paired-watch sync still needs a real test, and iPhone watch integration isn’t implemented.
+- **Sellbird — not running.** Sending is enabled, but I found no outreach process and the dashboard didn’t respond. The database shows **364 approved and queued, 132 sent, and 29 failed** across all recorded sends. I didn’t restart it.
+- **Job search — first two application packs are ready.** AstraZeneca and DataArt each have a tailored resume and cover letter in the Dec 11 folder. The daily Chennai/remote search is scheduled for **9:00 AM IST** in your Hermes Desktop Inbox. Nothing was submitted.
+- **Google Drive upload — watcher paused.** Upload completion hasn’t been confirmed.
+- **Model usage — monitoring active.** Switches are silent; you get a digest every six hours or an alert when Claude or Codex crosses above 85%.
 
