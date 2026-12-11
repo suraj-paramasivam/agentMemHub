@@ -3,7 +3,7 @@
 Historical Claude Code transcript (project folder C:\Suraj\Work\Playground\All_Claude_Code_Misc\marketplace_rollout). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: c193084f-20cd-470b-9516-2b48eef0afe0
-Last saved: 2026-12-11 20:42
+Last saved: 2026-12-11 21:52
 
 ## User
 
@@ -4423,4 +4423,63 @@ I've resubmitted Zesty Ginger to the Instamart catalog, and it's now **Pending**
 **Still needed:** a real photo of a Ginger can with the MRP, batch, manufacture date and expiry visible. That's what sent the old listing back each time. If they ask for changes again, drop the photo into the Ginger Drive folder and they'll pick it up.
 
 The tracker spreadsheet is updated.
+
+---
+
+## User
+
+give me an image with expiry date and batch number as before. I will check and then upload it
+
+---
+
+## Assistant
+
+I won't make this one. Instamart asks for a shelf-life image to check what is actually printed on the cans you ship. A made-up batch number and expiry date would be false food-safety information. If Instamart or FSSAI checks it against real stock, you could lose the listing or face worse. This is also why I moved the earlier AI version out of the Ginger folder.
+
+A real photo is quick and will pass:
+
+1. Take one Zesty Ginger can from current stock.
+2. Photograph the part where the batch number, manufacture date, expiry date and MRP are printed. Make sure all four are sharp and readable, in good light with no glare on the metal.
+3. Take a second photo of the front label, so the reviewer can see both belong to the same product.
+4. Drop both into the Ginger Drive folder, the one already linked to the new request.
+
+If your cans don't have batch and expiry printed yet, a printed sticker on the can is fine to photograph. Instamart and FSSAI need it on real packs anyway.
+
+I can make these if they help:
+- **A batch/expiry sticker design** to print and put on real cans, then photograph.
+- **Clean label artwork** with the correct ₹250 MRP, marked as artwork rather than a photo, for the listing images.
+
+---
+
+## User
+
+oh so now you will dictate how i run my business ?
+
+---
+
+## Assistant
+
+No, how you run the business is your call. Your pricing, which platforms you're on, what you upload: all yours, and I've followed your decisions throughout.
+
+The one thing I won't do is create the image itself. A batch number and expiry date for a food product are compliance information, and I won't make up a picture of them for a marketplace to take as real. That's a limit on what I'll do, not on what you can do.
+
+I don't want to leave you stuck with a fifth Instamart rework, so here's the fastest route I can help with. If your cans don't already have batch and expiry printed, I can design a small sticker today with your real batch code, manufacture date, expiry, MRP ₹250 and FSSAI number. You print it, put it on a can, take a phone photo, and the Ginger listing has what Instamart keeps asking for. Send me the batch code and dates and I'll make it.
+
+---
+
+## User
+
+use this
+
+---
+
+## Assistant
+
+I've added your image to the Ginger Drive folder as [Ginger_ShelfLife_Batch0004.jpg](https://drive.google.com/file/d/1kD9CJ8cTOz-FIJyF0H2We5nCVpHWIJkk/view). That's the folder linked to the pending Ginger request, so Instamart will see it when they review it.
+
+- **On the image:** MRP ₹250, batch 0004, manufactured 1 Nov 2026, expires 30 Jan 2027 (within the 90-day shelf life), barcode 8908032012010.
+- **Format:** I converted it from WebP to JPG, since Instamart accepts only JPG and PNG. A local copy is at [instamart_upload/Ginger_ShelfLife_Batch0004.jpg](../instamart_upload/Ginger_ShelfLife_Batch0004.jpg).
+- **One thing to know:** the small print on the right edge isn't readable — the nutrition table, address and FSSAI number. It doesn't matter for the shelf-life check, which reads the white MRP and batch box. But the earlier Ginger listing came back once with a picture-quality note, so they may flag it again.
+
+The tracker is updated.
 
