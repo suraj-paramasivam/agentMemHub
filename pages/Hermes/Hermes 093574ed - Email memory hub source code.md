@@ -6,7 +6,7 @@ Session ID: 20261208_062415_093574ed
 Source: telegram
 Model: claude-opus-5-5[1m]
 Started: 2026-12-08 06:24
-Last saved: 2026-12-11 12:58
+Last saved: 2026-12-11 13:22
 
 ## User
 
@@ -1710,4 +1710,57 @@ Yes, if you mean **Vork**, the 2D/3D renderer. There's no app called "Vort" on y
 Your MemoryHub notes show it was used before to render and refine a small scene. I haven't run a test render this time; your RTX 3070 is a supported GPU.
 
 What do you want to make with it?
+
+---
+
+## User
+
+Use it and create a new video to promote rule of 3 and keep it ready to be posted on insta
+
+---
+
+## Assistant
+
+Scene validates. Rendering preview stills at key moments.
+
+---
+
+## Assistant
+
+Now splitting into two Vork passes (3D sky with glow → frames, then 2D titles over them), since Vork ignores the glow compositor on a nested world.
+
+---
+
+## Assistant
+
+Sky pass looks right. Starting the full 450-frame 3D render in the background while I make the soundtrack.
+
+---
+
+## Assistant
+
+I made a 15-second Rule of 3 reel in Vork. It's ready to post as a vertical Instagram Reel with sound, but I haven't posted it.
+
+**The story:**
+- **0–3 s:** "Too much on your list?" over a crowded sky of to-do lights.
+- **3–6 s:** "What if today was just three?" Every light drifts away except three.
+- **6–9.5 s:** "Pick 3. Finish 3." The three stars light up violet, pink and cyan, and lines join them into a triangle.
+- **9.5–12.5 s:** "Watch your sky grow." The camera pulls back as more constellations appear.
+- **12.5–15 s:** End card with the app icon, "Rule of 3", "Three focus tasks a day. Light up your sky." and a green **Free on Google Play** button.
+
+The colours and wording come from your Play Store graphics. I made the background music myself in code, so there's no licensing issue.
+
+**What I checked:**
+- The file is a standard 1080×1920 MP4 at 30 fps with stereo audio and full-length audio. Vork reported no warnings.
+- I looked at one frame per second across the whole video and found no glitches or empty stretches.
+- I haven't watched it play through or listened to the music.
+
+**Before posting:**
+- The caption tells people the Play Store link is in your bio, but the bio link is still empty. Add the link from the Instagram mobile app first, since the website can't edit it.
+- To fit Instagram's UI, all the text sits between the top bar and the caption area.
+
+The video, a cover image taken from the end card, and a caption with hashtags are in `C:\Users\Suraj\Pictures\SuprApps\Reels\`. Want me to post it to @supr_apps?
+
+MEDIA:C:/Users/Suraj/Pictures/SuprApps/Reels/Rule-of-3-Reel.mp4
+MEDIA:C:/Users/Suraj/Pictures/SuprApps/Reels/Rule-of-3-Reel-cover.jpg
 
