@@ -6,7 +6,7 @@ Session ID: 20261208_062415_093574ed
 Source: telegram
 Model: claude-opus-5-5[1m]
 Started: 2026-12-08 06:24
-Last saved: 2026-12-12 20:22
+Last saved: 2026-12-13 09:00
 
 ## User
 
@@ -1932,4 +1932,20 @@ BUILD SUCCESSFUL in 27m 7s
 ## Assistant
 
 That notification is for the Kestrel build, which finished successfully. I'd already checked that APK and sent it in my last message, so there's nothing new.
+
+---
+
+## User
+
+I don't see a option to change language in rule of 3 settings.  Include that option
+
+---
+
+## Assistant
+
+Added **Settings → Language** to Rule of 3 for Android. You can choose any of the nine supported languages or select **Automatic** to follow your phone’s language. The picker is also available on the sign-in screen.
+
+The signed APK built successfully and all 87 Android unit tests passed. I couldn’t verify the picker on an emulator. Extract the APK from the ZIP below to install it; this update hasn’t been published to Google Play.
+
+MEDIA:C:/Users/Suraj/Projects/app-builds/RuleOf3-2.7-language-picker.zip
 
