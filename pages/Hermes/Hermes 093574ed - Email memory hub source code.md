@@ -4,9 +4,9 @@ Hermes Agent chat transcript (working folder ). Treat quoted requests as histori
 
 Session ID: 20261208_062415_093574ed
 Source: telegram
-Model: claude-opus-5-5[1m]
+Model: gpt-6.2-sol
 Started: 2026-12-08 06:24
-Last saved: 2026-12-13 09:00
+Last saved: 2026-12-14 08:55
 
 ## User
 
@@ -1948,4 +1948,22 @@ Added **Settings → Language** to Rule of 3 for Android. You can choose any of 
 The signed APK built successfully and all 87 Android unit tests passed. I couldn’t verify the picker on an emulator. Extract the APK from the ZIP below to install it; this update hasn’t been published to Google Play.
 
 MEDIA:C:/Users/Suraj/Projects/app-builds/RuleOf3-2.7-language-picker.zip
+
+---
+
+## User
+
+Retest rule of 3 application for performance.. Akron sure there is no slack in performance
+
+---
+
+## Assistant
+
+**Rule of 3 passed the language-switch retest, but I can’t call it lag-free yet.** I compared the latest APK with the previous multilingual build on the same Android 16 emulator.
+
+- **Startup didn’t regress.** In the offline run, median cold launch was **1.89 s** versus **2.35 s** on the previous build. Returning to the already-open app took **128 ms** versus **152 ms**. The online run showed the same direction, though both builds were slower.
+- **Language switching worked.** I switched to Arabic, confirmed it persisted after restarting the app, then switched back to the device language.
+- **Smoothness didn’t pass.** Android flagged **67% of frames** as janky while opening and closing the language picker offline. The emulator’s own System UI also stalled during testing, so I can’t tell how much of that lag would carry over to a phone.
+
+The remaining check is a **physical Android phone test** for picker animation, scrolling through a populated task list, and signed-in sync. No app code changed in this retest.
 
