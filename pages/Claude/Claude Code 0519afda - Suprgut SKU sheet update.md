@@ -3,7 +3,7 @@
 Historical Claude Code transcript (project folder C:\Suraj\Work\Playground\All_Claude_Code_Misc). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 0519afda-df8c-410a-953f-d07ff4ce4bb2
-Last saved: 2026-12-14 06:26
+Last saved: 2026-12-14 21:54
 
 ## User
 
@@ -230,4 +230,147 @@ A7 is about a third of the area of DL, so I had to adjust the layout:
 - **Back:** I moved the ingredients list into the "Ingredients" row of the table ("Just five: water, cane sugar, tea, live culture, botanicals"). Before that, the QR code ran past the trim line. Everything else is the same, with slightly tighter spacing.
 
 The type is small at this size: body text on the back is about 5.5 pt. It's legible, but print one copy first to check. The QR code is only about 8.5 mm wide, so scan it with a phone from that test print before running the full batch.
+
+---
+
+## User
+
+do the same exercise with the current sheet. it is open on browser.
+
+---
+
+## Assistant
+
+This sheet isn't a SKU sheet. It's a different file, "SUPRGUT — Brand Google Sheet", with an Influencers tab. Opening it to see what it holds.
+
+---
+
+## Assistant
+
+I haven't changed anything yet, because the sheet open in Chrome isn't a SKU sheet like the last one.
+
+It's **"SUPRGUT — Brand Google Sheet"**, with one tab, **Influencers**. It lists 77 influencers with these columns:
+
+- Influencer ID (HOC-INF-…)
+- Name, Instagram link, follower count, phone number and city
+- **Status:** every row says "Waiting for your decision"
+- **Approved by Brand POC:** a dropdown, empty in every row
+- **Error note:** empty
+
+There's nowhere to put SKU or pricing details, so I can't repeat the SKU exercise here. The task this sheet seems to want is approving or rejecting each influencer for SuprGut.
+
+I can suggest a shortlist from follower count and city, with a short reason for each, for you to review. I'd leave the Approved by Brand POC dropdowns for you to set.
+
+---
+
+## User
+
+Shortlist for me
+
+---
+
+## Assistant
+
+Here's my shortlist from the 77 influencers. The sheet only gives me follower count and city. I can't see their content, engagement or audience, so open each profile before you approve.
+
+**How I picked:**
+- **Delivery:** SuprGut is a chilled, unpasteurised can, so I favoured places a courier reaches quickly. That means southern India (close to Chennai) or large cities, not remote towns.
+- **Reach:** I preferred 5k–40k followers, which usually gives the best engagement for a barter deal.
+
+**Shortlist (12)**
+
+| # | Name | Followers | City | Why |
+|---|---|---|---|---|
+| 1 | Deepika | 38,000 | Anantapalli, AP | Biggest account in the south, near Chennai |
+| 2 | Ananya N | 5,250 | Mangalore | South, city with good delivery |
+| 3 | K Vimala | 3,415 | Mahabubnagar | South, quick shipping from Chennai |
+| 4 | Mahi | 30,000 | Raigad | Mumbai region, large reach |
+| 5 | Khushi dangi | 6,700 | Ghodbunder Rd, Thane | Mumbai metro |
+| 6 | Asha Bhuva | 12,000 | Ahmedabad | Large city, good mid-size reach |
+| 7 | Priti shah | 5,487 | Ahmedabad | Large city, pairs with Asha Bhuva |
+| 8 | Poonam soni | 6,000 | Jaipur | Large city |
+| 9 | Charmin Yasmin | 30,300 | Guwahati | Largest Assam account, in a city |
+| 10 | Sudipa Mitra | 15,000 | Chinsurah | Kolkata area |
+| 11 | Manu Sharma | 33,085 | Purba Burdwan | High reach, West Bengal |
+| 12 | Benazir Nisha | 30,000 | Khordha | Near Bhubaneswar |
+
+**Reserves**, if any of those drop out or you want a bigger round:
+- Barsha Dewasi (39k, Guskara)
+- Puja Yadav (37k, Darjeeling)
+- Runu yadav (31.1k, Etawah)
+- Anupriya Goswami (14.9k, Asansol)
+- Sayani mondal (10.2k, Baduria)
+- Ambika patil (4k, Nesargi, Karnataka)
+
+**Skip:**
+- Samruddhi satpute, who has 18 followers.
+- Ankita, who has 254.
+- Pooja maher, Yogita Malhotra and Nisha Das. Their city entries ("Welcome", "West", "Gaon") don't name a real place, so there's no address to ship to.
+
+The rest are mostly accounts under 3k followers in small towns in Assam, Bengal and Uttar Pradesh. A chilled can could sit in transit for days to get there.
+
+**Before approving:**
+- Several counts are suspiciously round, like 30,000, 37,000 and 38,000. They may be self-reported, so compare likes and views on recent posts with the follower count.
+- Check whether each person posts about food, wellness or lifestyle.
+- Plan to send the cans with an ice pack.
+
+---
+
+## User
+
+Yes, approve 12
+
+---
+
+## Assistant
+
+The dropdown options are Yes / No / Maybe. Setting "Yes" on the 12 rows now.
+
+---
+
+## Assistant
+
+Row 3 worked. Doing the other 11.
+
+---
+
+## Assistant
+
+All 12 are approved. I set "Approved by Brand POC" to **Yes** on each row. Within about a minute, the sheet changed their Status from "Waiting for your decision" to **Approved** on its own. I re-exported the sheet to confirm.
+
+| Row | Name | City |
+|---|---|---|
+| 3 | Charmin Yasmin | Guwahati |
+| 5 | Khushi dangi | Ghodbunder Rd, Thane |
+| 12 | Asha Bhuva | Ahmedabad |
+| 20 | Mahi | Raigad |
+| 22 | Manu Sharma | Purba Burdwan |
+| 34 | Sudipa Mitra | Chinsurah |
+| 40 | Deepika | Anantapalli |
+| 44 | K Vimala | Mahabubnagar |
+| 47 | Priti shah | Ahmedabad |
+| 49 | Ananya N | Mangalore |
+| 62 | Benazir Nisha | Khordha |
+| 74 | Poonam soni | Jaipur |
+
+The other 65 rows are unchanged and still waiting for your decision, and no row has an error note. That automatic status change means the approvals have probably already gone through to the platform (the influencer IDs start with HOC), not just the sheet. If you want to undo one, change its dropdown back before anything ships.
+
+---
+
+## User
+
+why are you waiting on them ?
+
+---
+
+## Assistant
+
+I'm not waiting on them. "Waiting for your decision" is the sheet's default Status, and it only changes once someone picks Yes, No or Maybe in the "Approved by Brand POC" dropdown. You approved the 12, so those are the only dropdowns I set. The other 65 are still blank, which leaves the Status at its default.
+
+That status change probably goes straight through to the influencer platform, so I didn't want to reject anyone without asking you. If you agree, I'd set the rest this way:
+
+- **Maybe:** the 6 reserves (Barsha Dewasi, Puja Yadav, Runu yadav, Anupriya Goswami, Sayani mondal, Ambika patil). That keeps them available if one of the 12 drops out.
+- **No:** the other 59. That includes the 5 I flagged to skip (18 or 254 followers, or no real city) and the small-town accounts under 3k followers that a chilled can can't reach quickly.
+
+If you'd rather keep everyone open for a later round, I can leave the 65 blank instead.
 
