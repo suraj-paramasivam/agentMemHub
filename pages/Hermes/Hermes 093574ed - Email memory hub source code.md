@@ -6,7 +6,7 @@ Session ID: 20261208_062415_093574ed
 Source: telegram
 Model: gpt-6.2-sol
 Started: 2026-12-08 06:24
-Last saved: 2026-12-14 22:47
+Last saved: 2026-12-14 23:36
 
 ## User
 
@@ -3101,4 +3101,48 @@ BUILD SUCCESSFUL in 2m 33s
 ## Assistant
 
 These results were already accounted for in the ADAPTR performance report. The first two benchmark attempts timed out; those samples were excluded. The rerun captured all four Form Check baseline samples, and the final Android build and regression checks passed. No new blocker showed up.
+
+---
+
+## User
+
+The workout animation seems to be a stick figure and most poses are confusing. Change it to a more clearer animated character.
+
+---
+
+## Assistant
+
+Now I'll replace the Demo class section with the refined version (dumbbell orientation, far plate, arc option).
+
+---
+
+## Assistant
+
+Rendering engine and all 110 movement demos are built and pass their checks; compiling the app and booting an emulator to verify on-device now.
+
+---
+
+## Assistant
+
+I replaced ADAPTR's stick figure with an outlined cartoon athlete who has a face, hair, a lime tank top, shorts and shoes. Each of the 96 exercises now has its own animation, drawn mostly from the side, with the right equipment and machines. Exercises with sideways arm movements, like lateral raises and chest flys, are shown from the front.
+
+Before, most exercises (curls, planks, pull-ups, cardio and others) fell back on a generic overhead-press figure, which is why so many poses looked wrong.
+
+**What's checked:**
+- All 31 Android unit tests passed, including 5 new ones: every exercise has its own animation, limbs keep their length through every frame, and the figure stays inside its box.
+- I reviewed a sheet of every animation at three points in the movement and fixed the confusing ones: crossed legs in front views, a foot drawn above the head while walking, the dip, pec deck, Russian twist, glute bridge and overhead triceps extension.
+- On the emulator, the animations ran on both the training plan list and the active workout screen.
+- Performance didn't get worse: on the workout screen, 0.9% of frames stuttered with the new animations versus 1.1% before.
+
+**Not done:**
+- I haven't checked it on a real phone.
+- Nothing is published. ADAPTR still can't go to Play until its upload key exists.
+
+The updated APK is **87 MB**, which is over Telegram's 50 MB limit, so it's saved on your PC.
+
+Files are in `C:\Users\Suraj`:
+- Projects\app-builds\ADAPTR-1.1.0-animations-debugsigned.apk
+- Pictures\ADAPTR-new-exercise-animations.png
+
+MEDIA:C:/Users/Suraj/Pictures/ADAPTR-new-exercise-animations.png
 
