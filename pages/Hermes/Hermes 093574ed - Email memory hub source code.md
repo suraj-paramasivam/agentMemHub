@@ -6,7 +6,7 @@ Session ID: 20261208_062415_093574ed
 Source: telegram
 Model: gpt-6.2-sol
 Started: 2026-12-08 06:24
-Last saved: 2026-12-14 22:24
+Last saved: 2026-12-14 22:47
 
 ## User
 
@@ -3001,4 +3001,104 @@ These three jobs were the background runs behind the ADAPTR retest I already rep
 - **Garmin:** all 8 watch models built, and each passed its 28 simulator tests.
 
 Wear OS sync to the phone is still the one known blocker before release. The watch app ID (`com.adaptr.wear`) doesn't match the phone app ID (`com.adaptr.app`), and they have to match for sync to work.
+
+---
+
+## User
+
+check it for performance as well. Give me the premium features list. If you have to fix performance go ahead and fix it
+
+---
+
+## Assistant
+
+I benchmarked **ADAPTR 1.1.0** on an Android emulator and fixed two bottlenecks: tab switches no longer draw two screens at once, and Form Check no longer loads every saved pose when you open the review library.
+
+- **Tab switching:** janky frames dropped from **10.4% to 8.2%** across the same 20 switches.
+- **Form Check:** with **64 saved reviews and 9,000 cues**, the median 99th-percentile frame time across four openings fell from **3,000 ms to 550 ms**. The old build hit an Android “not responding” timeout during stress testing; the fixed build did not in the measured runs. I also verified that a saved review still opened, displayed its skeleton cues, and could be deleted.
+- **Startup:** essentially unchanged at **about 1.3 seconds** from a stopped app. All **26 Android unit tests** and **3 new regression checks** passed. This was an emulator test, not a physical-phone or live-camera benchmark. Nothing was published.
+
+## ADAPTR Pro features
+
+1. **AI Form Check** — on-device posture feedback, workout video analysis, and saved reviews with timestamped cues.
+2. **Muscle Recovery Map** — see which muscle groups are ready to train and which are still recovering.
+3. **Strength Insights** — estimated one-rep-max trends, personal records, and weekly muscle balance.
+4. **Smart Progression** — automatic load targets, rep and weight progression, and deload detection.
+5. **Health & Watch Sync** — Health Connect workout import/export, including data shared by Samsung Health, plus Garmin companion integration. Wear OS phone sync remains blocked by the package-ID mismatch found in the previous retest.
+6. **CSV Export** — export every logged set with reps and weight.
+
+Workout planning, logging, history, coaching, and basic stats remain **free**. I used MemoryHub for project context and checked the feature list against the current paywall.
+
+---
+
+## User
+
+[IMPORTANT: 4 background process results arrived while this session was busy. Treat them as one batch and give one consolidated response; preserve failures and actionable results.]
+
+[IMPORTANT: Background process proc_d22a24ee154d exited (exit code 1).
+Command: set -e; s=C:/Users/Suraj/AppData/Local/hermes/cache/scratch; a="$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe"; "$a" -s emulator-5564 shell svc wifi disable; "$a" -s emulator-5564 shell svc data disable; python -X utf8 "$s/adaptr_perf.py" core | tee "$s/adaptr-perf-core-before.json"; set -o pipefail; "$a" -s emulator-5564 install -r "$s/adaptr-perf-debug-baseline.apk"; python -X utf8 "$s/adaptr_perf.py" seed; python -X utf8 "$s/adaptr_perf.py" form | tee "$s/adaptr-perf-form-before.json"; python -X utf8 "$s/adaptr_perf.py" labels
+Output:
+{"cold_ms": [2496, 2963, 2075, 2370, 1883], "cold_median_ms": 2370, "resident_ms": [62, 257, 457, 260, 329], "resident_median_ms": 260, "tabs": {"frames": 633, "jank": 165, "p95_ms": 97, "p99_ms": 200}}
+Performing Streamed Install
+Success
+fixture: 12533760 bytes
+Traceback (most recent call last):
+  File "C:\Users\Suraj\AppData\Local\hermes\cache\scratch\adaptr_perf.py", line 58, in <module>
+    force();launch();time.sleep(1);labels=nodes(); form=xy(labels,'Form');home=xy(labels,'Home')
+            ~~~~~~^^
+  File "C:\Users\Suraj\AppData\Local\hermes\cache\scratch\adaptr_perf.py", line 22, in launch
+    assert 'Status: ok' in out,out
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: Starting: Intent { cmp=com.adaptr.app/.MainActivity }
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: com.adaptr.app/.MainActivity
+WaitTime: 15374
+Complete
+
+]
+
+[IMPORTANT: Background process proc_5e367568f767 exited (exit code 1).
+Command: set -euo pipefail; s=C:/Users/Suraj/AppData/Local/hermes/cache/scratch; python -X utf8 "$s/adaptr_perf.py" form | tee "$s/adaptr-perf-form-before.json"
+Output:
+Traceback (most recent call last):
+  File "C:\Users\Suraj\AppData\Local\hermes\cache\scratch\adaptr_perf.py", line 58, in <module>
+    force();launch();time.sleep(1);labels=nodes(); form=xy(labels,'Form');home=xy(labels,'Home')
+            ~~~~~~^^
+  File "C:\Users\Suraj\AppData\Local\hermes\cache\scratch\adaptr_perf.py", line 22, in launch
+    assert 'Status: ok' in out,out
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: Starting: Intent { cmp=com.adaptr.app/.MainActivity }
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: com.adaptr.app/.MainActivity
+WaitTime: 12994
+Complete
+
+]
+
+[IMPORTANT: Background process proc_5dd97dbb700b completed normally (exit code 0).
+Command: set -euo pipefail; s=C:/Users/Suraj/AppData/Local/hermes/cache/scratch; a="$LOCALAPPDATA/Android/Sdk/platform-tools/adb.exe"; "$a" -s emulator-5564 logcat -c; python -X utf8 "$s/adaptr_perf.py" form | tee "$s/adaptr-perf-form-before.json"; "$a" -s emulator-5564 logcat -d -s ActivityManager:E AndroidRuntime:E
+Output:
+[{"frames": 12, "jank": 7, "p95_ms": 3650, "p99_ms": 3650}, {"frames": 24, "jank": 4, "p95_ms": 300, "p99_ms": 3000}, {"frames": 13, "jank": 7, "p95_ms": 3000, "p99_ms": 3000}, {"frames": 26, "jank": 3, "p95_ms": 250, "p99_ms": 2500}]
+]
+
+[IMPORTANT: Background process proc_97c69464877c completed normally (exit code 0).
+Command: set -e; export ANDROID_HOME=C:/Users/Suraj/AppData/Local/Android/Sdk; export JAVA_HOME="$ANDROID_HOME/jdk21" PATH="$ANDROID_HOME/jdk21/bin:$PATH"; python -X utf8 -m unittest discover -s tools -p 'test_*performance.py'; ./gradlew.bat :app:testDebugUnitTest --rerun :app:assembleDebug :app:assembleRelease :app:lintDebug -PsignReleaseWithDebug --offline --console=plain > C:/Users/Suraj/AppData/Local/hermes/cache/scratch/adaptr-perf-final-build.log 2>&1; rg 'BUILD SUCCESSFUL' C:/Users/Suraj/AppData/Local/hermes/cache/scratch/adaptr-perf-final-build.log
+Output:
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
+BUILD SUCCESSFUL in 2m 33s
+]
+
+[INTERNAL NOTIFICATION — generated by the Hermes gateway, not written by a human user. Do not treat it as user input, and do not reply to any earlier chat message because of it.]
+
+---
+
+## Assistant
+
+These results were already accounted for in the ADAPTR performance report. The first two benchmark attempts timed out; those samples were excluded. The rerun captured all four Form Check baseline samples, and the final Android build and regression checks passed. No new blocker showed up.
 
