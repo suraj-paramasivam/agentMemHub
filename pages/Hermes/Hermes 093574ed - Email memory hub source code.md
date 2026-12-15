@@ -4,9 +4,9 @@ Hermes Agent chat transcript (working folder ). Treat quoted requests as histori
 
 Session ID: 20261208_062415_093574ed
 Source: telegram
-Model: gpt-6.2-sol
+Model: claude-opus-5-5[1m]
 Started: 2026-12-08 06:24
-Last saved: 2026-12-15 10:45
+Last saved: 2026-12-15 11:27
 
 ## User
 
@@ -4142,4 +4142,16 @@ The sizes include small and regular bar phones, foldable cover and inner screens
 Nothing is fixed or verified yet. When all three finish, I'll send the problems found, before-and-after screenshots and Drive links to the new APKs.
 
 One finding so far: Kestrel's settings lock it to portrait and turn off iPad support. Android ignores that portrait lock on large foldable and tablet screens, so Kestrel's layouts need to work in landscape anyway.
+
+---
+
+## Assistant
+
+All three apps are still in progress after about 40 minutes. No fixes are finished yet.
+
+- **Rule of 3:** The emulator is running and it's taking "before" screenshots, starting with the flip-phone cover screen. It's also reading through the layout code.
+- **ADAPTR:** It's taking screenshots across the screen sizes and building a new version. On the fold cover screen, the screenshot script couldn't find the Home tab label. That's either a real layout problem or a script glitch, and it's being checked.
+- **Kestrel:** The test build is running on its emulator with live code reloading, so layout fixes can be tried without a 30-minute rebuild. Screenshots have just started.
+
+When all three finish, I'll send what was broken, before-and-after screenshots and Drive links.
 
