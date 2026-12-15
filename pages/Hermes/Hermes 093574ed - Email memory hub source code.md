@@ -6,7 +6,7 @@ Session ID: 20261208_062415_093574ed
 Source: telegram
 Model: gpt-6.2-sol
 Started: 2026-12-08 06:24
-Last saved: 2026-12-15 07:27
+Last saved: 2026-12-15 08:37
 
 ## User
 
@@ -3841,4 +3841,18 @@ send me google drive approval now
 ## Assistant
 
 I sent a fresh approval request, but it timed out at the file picker. The APK wasn’t uploaded, so there’s no Drive link yet.
+
+---
+
+## User
+
+Send it again now
+
+---
+
+## Assistant
+
+[Download the ADAPTR 1.1.0 test APK](https://drive.google.com/file/d/1Z_0Yoq2bg3dALxvLyuHsUcneFWCSldk0/view?usp=drive_link) — includes all 23 new bodyweight animations.
+
+The upload is verified. Open the link while signed in to the **Supr Foods** Google account; the file wasn’t made public.
 
