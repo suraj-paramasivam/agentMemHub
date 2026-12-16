@@ -6,7 +6,7 @@ Session ID: 20261208_062415_093574ed
 Source: telegram
 Model: claude-opus-5-5[1m]
 Started: 2026-12-08 06:24
-Last saved: 2026-12-15 22:46
+Last saved: 2026-12-16 05:50
 
 ## User
 
@@ -4523,4 +4523,57 @@ Not verified for any app: real foldable or flip phones, iPad, GPS route recordin
 Files are in C:\Users\Suraj\Projects\app-builds:
 - Kestrel-0.1.0-adaptive.apk
 - ADAPTR-1.1.0-adaptive-tester.apk
+
+---
+
+## User
+
+publish Rule of 2 to play store
+
+---
+
+## Assistant
+
+Play shows 2.8 (code 10) is already live in Production. The adaptive build goes out as **2.9 (code 11)**; building the signed bundle now.
+
+---
+
+## Assistant
+
+Bundle verified: 2.9 (11), 91/91 tests, signed with the same upload key as 2.8. Opening the Production release form.
+
+---
+
+## Assistant
+
+Play accepted the bundle: 11 (2.9), target SDK 36. Adding release notes next.
+
+---
+
+## Assistant
+
+Rule of 3 2.9 isn't published or sent for review yet. Play accepted the new bundle (version 2.9, code 11), but the approval prompt for the next on-screen step timed out, so I stopped there.
+
+- **What's done:** the bundle was built with your Play release key and all 91 tests passed. Play shows it attached to a new Production release draft in the SuprApps console, signed in as suprfoods.india@gmail.com.
+- **What's left:** add release notes, review on the next page, save, then send it for Google's review. After Google approves, it reaches all users.
+- **Current live version:** 2.8 (code 10) is still in Production and stays live until 2.9 is approved.
+
+To finish, reply "continue" and approve the prompts on the PC, or finish it yourself in Chrome on the open Create production release page.
+
+These are the release notes I'll add unless you want different wording:
+`<en-US>Rule of 3 now adapts to every screen: flip-phone cover screens, foldables, landscape and tablets. Larger screens get a side menu, and text fields stay above the keyboard.</en-US>`
+
+---
+
+## User
+
+i published it, reverify it and tell me if everything is ok
+
+---
+
+## Assistant
+
+**Rule of 3 v2.9 (build 11) was submitted correctly. It’s in Google’s review queue, not live yet.**
+
+I cross-checked the release from your MemoryHub notes against [Play Console](https://play.google.com/console/u/1/developers/7722083430027005936/app/4972703773694641208/publishing). It shows **Production → Start full rollout**, with no action required right now. **Managed publishing is off**, so Google Play will roll it out automatically after approval. Version 2.8 remains live in the meantime.
 
