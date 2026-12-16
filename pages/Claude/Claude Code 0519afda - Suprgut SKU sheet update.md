@@ -3,7 +3,7 @@
 Historical Claude Code transcript (project folder C:\Suraj\Work\Playground\All_Claude_Code_Misc). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 0519afda-df8c-410a-953f-d07ff4ce4bb2
-Last saved: 2026-12-16 20:52
+Last saved: 2026-12-16 21:28
 
 ## User
 
@@ -571,4 +571,79 @@ The other session (Hermes) finished an unbranded version of this ad today. I'll 
 - [3] [Short chain fatty acids in human gut and metabolic health](https://consensus.app/papers/details/w:bb993cdb-586c-42eb-b318-52e0f293624f/?utm_source=claude_code) (Blaak et al., 2020, Beneficial Microbes, 1248 citations)
 
 Create or connect a free Consensus account to return more than 3 results per search in Claude Code.: https://consensus.app/sign-up/?utm_source=claude_code&auth=claude_code
+
+---
+
+## User
+
+Approve, make it
+
+---
+
+## Assistant
+
+Approved, so I'm building it now. First I'll study the Stomach City code I'm reusing and load the voiceover tools.
+
+---
+
+## Assistant
+
+The take fits at 24 seconds. I'm transcribing it locally to check the words and get exact timings, then writing the shots.
+
+---
+
+## Assistant
+
+All the scenes validate. Now draft stills from every shot to check the look.
+
+---
+
+## Assistant
+
+The look works. Fixes from the stills: the torch beams have ugly hard edges, the furnace is blown out, the "FIBRE." caption covers the sign, and the crowds sit too small in the city shots.
+
+---
+
+## Assistant
+
+Eight overlapping see-through beams were too much for the GPU. I'll cut it to two faint ones per torch.
+
+---
+
+## Assistant
+
+Much better. The furnace mouth still reads as a flat pink disc, so I'm adding real flames inside it, then starting the full-quality render in the background.
+
+---
+
+## Assistant
+
+The furnace reads as fire now. The full-quality render of all 720 frames is starting, and I'll write the music, effects and voice mix while it runs.
+
+---
+
+## Assistant
+
+The soundtrack is mixed. I'm checking that the voice stays clear over the music by transcribing the full mix, and writing the assembly step.
+
+---
+
+## Assistant
+
+Every word comes through. I'll check the first finished frames at full quality before letting the whole render run.
+
+---
+
+## Assistant
+
+The video is rendering now, and the first full-quality frames look good. At about 3 to 4 seconds a frame, the 720 frames should take roughly 40 to 50 minutes.
+
+**Done so far**
+- **Voiceover:** recorded with Naresh, the Indian-English voice from your last gut ad. It used 480 ElevenLabs credits.
+- **Shots:** all seven scenes are built, and I checked draft stills from each one.
+- **Sound:** the music, effects and voice are mixed. I ran the mix through a transcriber and every line came through clearly.
+
+**Still to do:** finish the render, add the captions, join the shots and check the final file. I'll continue when the render finishes, so please keep the laptop plugged in and awake.
+
+**Before you run this as a paid ad:** your ElevenLabs account is on the free plan. As far as I know, that plan doesn't allow commercial use, so check its terms. You may need to upgrade and re-record the voiceover.
 
