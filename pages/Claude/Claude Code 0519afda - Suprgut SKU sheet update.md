@@ -3,7 +3,7 @@
 Historical Claude Code transcript (project folder C:\Suraj\Work\Playground\All_Claude_Code_Misc). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 0519afda-df8c-410a-953f-d07ff4ce4bb2
-Last saved: 2026-12-16 06:14
+Last saved: 2026-12-16 20:52
 
 ## User
 
@@ -506,4 +506,69 @@ All 51 are marked No, but their Status hasn't changed yet. I'll give the sync a 
 All 51 remaining influencers are now marked **No**, and the sheet has updated their status to "Not approved". The 14 I marked Yes are still Approved, so nobody in the sheet is waiting for a decision.
 
 The 51 include the five high-reach creators from small towns: `runuyadavv`, `_ave__26`, `queen_barsha1`, `m_.manisha_` and `_.bhavika.a`. If you want any of them later, try changing their cell to Yes while they're still in the sheet. I haven't tested whether a No can be reversed once it has synced.
+
+---
+
+## User
+
+use vork and create a video ad showing how gut health affects energy. give me the storyboard and create the video after I approve the storyboard
+
+---
+
+## Assistant
+
+I'll find out what "vork" is on your setup, then draft the storyboard from SuprGut's product facts. I won't generate any video until you approve it.
+
+---
+
+## Assistant
+
+Vork is installed locally and you've already used it on earlier SuprGut films, so I'll look at how it works and what exists.
+
+---
+
+## Assistant
+
+The same request has already been given to another assistant on your machine (Hermes), so I'm reading that and your previous gut ad to avoid repeating either.
+
+---
+
+## Assistant
+
+The other session (Hermes) finished an unbranded version of this ad today. I'll check it and your December gut ad so this storyboard adds something new.
+
+---
+
+## Assistant
+
+# Storyboard: "The 3 PM Power Cut"
+
+**This ad may already exist.** Your Hermes session finished an unbranded 30-second version of the same request at 8:45 tonight: a battery drains, then recharges through the gut. It's at `C:\Users\Suraj\Projects\gut-energy-ad\gut-energy-ad.mp4`. The storyboard below is a different, SuprGut-branded ad.
+
+**Idea:** your gut is a city, and its microbes run the power station. At 3 PM the lights go out because lunch had nothing in it for them. It reuses Stomach City and the microbe characters from your Kom-Cha gut ad.
+
+**Format:** 30 seconds, vertical 1080×1920, with voiceover, music and captions
+
+| # | Time | What we see | On-screen text | Voiceover |
+|---|---|---|---|---|
+| 1 | 0–3 s | Stomach City glows at night. A big clock flips to 3:00 and the lights go out, block by block. | **3 PM. Power cut.** | "3 PM. And… there goes the power." |
+| 2 | 3–7 s | A dark street. Microbes blink in torchlight, and one yawns. | **Ever checked your gut?** | "We blame the meeting. But have you checked on your gut?" |
+| 3 | 7–11 s | Inside the power station, the microbe crew sits idle by an empty conveyor. One lonely fry rolls past. | **Trillions of workers. Nothing to work with.** | "Trillions of microbes work down there. Today, lunch gave them nothing to do." |
+| 4 | 11–16 s | Bananas, oats, beans and greens tumble onto the belt. The crew cheers and starts shovelling. | **Feed them fibre.** | "Send down some fibre, and they get to work…" |
+| 5 | 16–21 s | The furnace roars and golden sparks race along the gut walls. The lights return in a wave. | **Fibre in. Fuel out.** | "…turning it into fuel for the cells that line your gut." |
+| 6 | 21–25 s | The whole city is lit and the microbes dance. The four Kom-Cha cans arrive for the party. | **Happy gut. Lights on.** | "Look after your gut. It's part of how your body handles energy." |
+| 7 | 25–30 s | The four cans stand under the SuprGut logo. | **Eat your fibre. Sip something fermented.** Small: *suprgut.com · General information, not medical advice* | "Eat your fibre. Sip something fermented. SuprGut Kom-Cha." |
+
+**Health claims**
+- **Supported:** gut microbes ferment fibre into short-chain fatty acids, which fuel the cells lining the gut [2][3] and play a role in the body's energy metabolism [1].
+- **Not claimed:** that Kom-Cha gives you energy or fixes a slump. In the story, fibre turns the lights back on, and the cans only arrive afterwards. Well-controlled human studies are still limited [3], and this is also the safer side of FSSAI's advertising rules.
+
+**If you approve as is,** I'll use an Indian-English voiceover from your ElevenLabs account, which uses some of your credits. You'll get the vertical version only. I'll check a still from every shot before the full render.
+
+**Sources**
+- [1] [The role of short-chain fatty acids in the interplay between diet, gut microbiota, and host energy metabolism](https://consensus.app/papers/details/w:5382cdba-4c26-426b-b600-9f0f56532f44/?utm_source=claude_code) (den Besten et al., 2013, Journal of Lipid Research, 5843 citations)
+- [2] [Role of short‐chain fatty acids in host physiology](https://consensus.app/papers/details/w:37365a78-a12f-4d67-9b8e-d81cb84b5f8e/?utm_source=claude_code) (Liu et al., 2024, Animal Models and Experimental Medicine, 144 citations)
+- [3] [Short chain fatty acids in human gut and metabolic health](https://consensus.app/papers/details/w:bb993cdb-586c-42eb-b318-52e0f293624f/?utm_source=claude_code) (Blaak et al., 2020, Beneficial Microbes, 1248 citations)
+
+Create or connect a free Consensus account to return more than 3 results per search in Claude Code.: https://consensus.app/sign-up/?utm_source=claude_code&auth=claude_code
 
