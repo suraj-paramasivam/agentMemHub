@@ -3,7 +3,7 @@
 Historical Claude Code transcript (project folder C:\Suraj\Work\Playground\All_Claude_Code_Misc). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 0519afda-df8c-410a-953f-d07ff4ce4bb2
-Last saved: 2026-12-16 21:28
+Last saved: 2026-12-16 22:30
 
 ## User
 
@@ -646,4 +646,57 @@ The video is rendering now, and the first full-quality frames look good. At abou
 **Still to do:** finish the render, add the captions, join the shots and check the final file. I'll continue when the render finishes, so please keep the laptop plugged in and awake.
 
 **Before you run this as a paid ad:** your ElevenLabs account is on the free plan. As far as I know, that plan doesn't allow commercial use, so check its terms. You may need to upgrade and re-record the voiceover.
+
+---
+
+## User
+
+
+
+---
+
+## Assistant
+
+The render has finished. I'm adding the captions and joining the shots.
+
+---
+
+## Assistant
+
+All 720 frames are there. Shot 2 crashed the GPU repeatedly and was retried frame by frame, so I'm checking for glitched frames, plus the two widest captions at full size.
+
+---
+
+## Assistant
+
+One frame on the end card differs from its neighbours more than it should, so I'm looking at it.
+
+---
+
+## Assistant
+
+That's not a glitch: it's the golden shockwave and light streaks rushing past the camera, as designed.
+
+---
+
+## Assistant
+
+Your ad, **"The 3 PM Power Cut"**, is finished: 30 seconds, vertical 1080×1920, with voiceover, music and captions. It follows the storyboard you approved, and Kom-Cha only arrives after fibre has brought the lights back, so the ad never says the drink gives you energy.
+
+**Small changes from the storyboard**
+- The furnace and city shots split one caption: "Fibre in." then "Fuel out."
+- Carrots and broccoli join the bananas, oats, beans and greens.
+
+**Checks**
+- **Picture:** all 720 frames are there. I looked at one frame per second and ran a check for glitched frames, and found none.
+- **Voice:** a transcription of the mix picked up every line, though it misspelled "SuprGut Kom-Cha".
+- **Not checked:** I can't watch or listen to it playing. Please play it once with sound, and listen to how the voice says "SuprGut Kom-Cha" at the end.
+
+**Before you publish**
+- **Voice licence:** your ElevenLabs account is on the free plan, which as far as I know doesn't allow commercial use. Check its terms before running this as an ad. If you need to upgrade, I can re-record the voiceover and swap it in without re-rendering the visuals, as long as the timing stays close.
+- **Health wording:** the lines are general and the end card says "General information, not medical advice". I haven't had it checked against FSSAI's advertising rules.
+
+Files are in `C:\Suraj\Work\Playground\suprgut-powercut-film`:
+- `SuprGut_3PM_Power_Cut_9x16.mp4` (81 MB, best quality, for uploading)
+- `SuprGut_3PM_Power_Cut_9x16_share.mp4` (18 MB, for WhatsApp or email)
 
