@@ -6,7 +6,7 @@ Session ID: local-2661d12f63eafa5474f8a77a4ba58409b27ce1efdce12190df067f5272cc20
 Source: local
 Model: gpt-6.2-sol
 Started: 2026-12-16 20:09
-Last saved: 2026-12-17 06:10
+Last saved: 2026-12-17 17:28
 
 ## User
 
@@ -265,4 +265,44 @@ MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\hang-tag\SuprGut_hang_tag_front_300
 MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\hang-tag\SuprGut_hang_tag_back_300dpi.png
 
 The dashed circle is on the proof only. For the printer: proposed **3/16-inch hole**, centered horizontally with its center **0.30 inches below the top trim edge**.
+
+---
+
+## User
+
+add some additional details
+
+---
+
+## Assistant
+
+Added three details from the flyer to the back: **Small batches · 14–21 day brew · Naturally fizzy.** The front is unchanged.
+
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\hang-tag\SuprGut_hang_tag_proof.png
+
+**Updated two-sided print PDF:** 2 × 3.5 inches at trim, with ⅛-inch bleed.
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\hang-tag\SuprGut_hang_tag_print.pdf
+
+**Updated back artwork (300 dpi):**
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\hang-tag\SuprGut_hang_tag_back_300dpi.png
+
+---
+
+## User
+
+add a note about tanginess and sediment instead of small batch
+
+---
+
+## Assistant
+
+Replaced “Small batches” on the back with **“Expect a tangy sip”** and **“Sediment is normal.”** The front is unchanged.
+
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\hang-tag\SuprGut_hang_tag_proof.png
+
+**Updated two-sided print PDF:**
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\hang-tag\SuprGut_hang_tag_print.pdf
+
+**Updated back artwork (300 dpi):**
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\hang-tag\SuprGut_hang_tag_back_300dpi.png
 
