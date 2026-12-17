@@ -6,7 +6,7 @@ Session ID: local-5e2968a36c73c1d5ec0013e096ef8b09620a597d4e32343ca85d57831f67de
 Source: local
 Model: gpt-6-sol
 Started: 2026-12-11 06:19
-Last saved: 2026-12-11 18:42
+Last saved: 2026-12-17 23:23
 
 ## User
 
@@ -352,4 +352,28 @@ A skill placeholder containing `[SKILL_PRUNED]` lost its content in context comp
 I reached the correct **supr.gut business portfolio** and confirmed @supr_apps is not yet in its Instagram account list. Meta has now opened an **Instagram authorisation request** for @supr_apps, with a **“Log in as supr_apps”** button that also agrees to Meta’s Terms of Service.
 
 Please review that popup and click the button yourself if you agree. I can continue the account link after that; I haven’t changed the portfolio or billing settings yet.
+
+---
+
+## User
+
+check the trade guide system and update it to ensure it has maximum connectivity with all sources. Do your research and bring in as many data sources as possible for stock data and start creating connections for motilal oswal and zerodha. Test it end to end and give me a final product. I need this as an android app and a windows app. The app should be extremely low latency high throughput system
+
+---
+
+## User
+
+use only chatgpt for this task
+
+---
+
+## Assistant
+
+I updated the local `trade_guide_system`, but **it is not yet the final Android and Windows product**. I used only this ChatGPT session.
+
+The review found a critical safety issue: failed broker logins could appear connected, and fixed-price examples were presented as live broker signals. I removed those false signals, made Motilal authentication fail closed pending verification of its current API, and made Zerodha validate a session against Kite’s profile endpoint. I also stopped returning secrets through the credentials API, scrubbed legacy plaintext credentials on startup, restricted the server to localhost, and disabled live orders by default.
+
+The market-data registry now has an optional **Alpha Vantage US-quote fallback** alongside its five existing sources. In a live local check, **only yfinance was available**; the NSE website returned 403, and no provider API keys were configured. An AAPL quote returned through yfinance. **16 focused tests passed**, but that does not establish live broker connectivity or trading-grade latency.
+
+**Still required:** broker-approved login/API access, licensed market-data entitlements, a provenance audit of the remaining computed signals, measured streaming/load tests, and installable Android and Windows builds tested on devices. I have not connected a real brokerage account or placed an order. The current status and setup notes are in `C:\Suraj\Work\Playground\trade_guide_system\README.md`.
 
