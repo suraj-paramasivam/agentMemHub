@@ -6,7 +6,7 @@ Session ID: 20261208_062415_093574ed
 Source: telegram
 Model: claude-opus-5-5[1m]
 Started: 2026-12-08 06:24
-Last saved: 2026-12-17 09:41
+Last saved: 2026-12-17 10:29
 
 ## User
 
@@ -5178,4 +5178,176 @@ Make sure once registration is done, the phone number is marked as the user name
 I’ve added this to the registration work. Each new tenant’s mobile number will be their username. After an admin verifies the tenant’s identity, the admin can issue a unique temporary password, which the tenant must change on first sign-in. There won’t be a shared default password.
 
 This hasn’t been tested or deployed yet.
+
+---
+
+## User
+
+[ASYNC DELEGATION BATCH COMPLETE — deleg_839dae7a]
+A background fan-out unit you dispatched earlier — 1 subagent(s) — has finished; its consolidated results are below. Any other units from the same delegate_task call report separately as they finish. You may have moved on since dispatching — act on these or re-dispatch if things have changed. If you are still waiting on siblings, end your turn after acting on this one.
+
+Dispatched: 2026-12-17 09:38:18 (32m55s ago)
+Role: leaf   Model: claude-opus-5-5[1m]   Total duration: 1975.4s
+
+--- ✓ TASK 1/1: In the Sashtira StayApp repo, build a public tenant self-registration page (fields copied from the owner's Google Form) that creates tenants via a Cloud Function, plus an admin view to see, search/query and edit every registration field. Also write a guarded, dry-run-by-default script that deletes ALL tenants (and dependents) — DO NOT run it against production. Verify everything on the Firebase emulators. Do not deploy, commit or push.  (status=completed, api_calls=81, 1974.68s) ---
+All of it is built and tested on the `demo-stayapp` emulators. That covers the public registration page, the admin view, the admin-issued phone login you added mid-task, and the guarded delete-all-tenants script. Nothing was committed, deployed or run against `sashtira-stayapp`. Emulators and the static server are stopped. One gate fails: `npm run lint` has about 85 errors, all in files I didn't change. My new files have none, and my edit to `lib/firestore.ts` adds none.
+
+## Files
+- **New:** `app/register/page.tsx`, `components/pages/RegisterPage.tsx`, `lib/registration.ts`, `functions/src/registration.ts`, `scripts/test-registration.mjs`, `scripts/delete-all-tenants.mjs`
+- **Edited:** `functions/src/index.ts`, `firestore.rules`, `storage.rules`, `lib/firestore.ts`, `components/pages/TenantsPage.tsx`, `scripts/test-firebase-access.mjs`
+- **Small additions to files you'd already changed:** `package.json` (the new test is added to `test:firebase`) and `app/globals.css` (register styles appended). Your existing edits are untouched.
+- `functions/lib` was rebuilt and `graphify-out/` was updated.
+
+## How registration works
+- **Public page:** `/register/?p=<propertyId>`, a static route that needs no login. It has every Google Form field plus an optional email.
+  - The browser checks the room number against the property's rooms, mobile numbers (10 digits), Aadhaar (Verhoeff check) and file type/size (10 MB).
+- **Server functions:**
+  - `getRegistrationOptions` returns only property names, room numbers and house rules.
+  - `startTenantRegistration` validates the form and limits starts to 10 per hour per IP and 5 per hour per phone. It returns a random, single-use upload token that lasts 30 minutes.
+  - `submitTenantRegistration` validates again and confirms the uploaded files exist with the declared type and size.
+    - In one transaction it rejects a phone or Aadhaar that already belongs to a current resident, takes a bed and creates the tenant.
+    - Fields are mapped as you specified, with rent from the bed and deposit from the room/property default. Every form answer is stored verbatim with `source:'self-registration'` and `reviewStatus:'new'`, and room occupancy is updated.
+- **Upload security:** files go to `registrations/{propertyId}/{token}/{photo|aadhaar|collegeId}`.
+  - The public can only create them: no reading, listing, overwriting or deleting.
+  - Each upload must match a pending, unexpired token for the same property and the declared file kind and type. The photo must be an image; the others can be an image or PDF.
+  - Only managers of that property and admins can read the files.
+- **Rules:** managers can edit the registration answers and review status. Nobody on the client can forge or change where a registration came from (`source`, `submittedAt`, `termsAcceptedAt`) or the new `phoneLogin` state. The token and rate-limit collections can't be read from the app.
+- **Email linking is held back:** a self-registered tenant's email is not linked to an existing account until an admin marks the registration reviewed. Otherwise anyone could type someone else's email.
+
+## Phone login (your mid-task request)
+- **On registration:** the phone number is only reserved, with no password and no Auth user, so nobody can sign in. If that phone already has a login, it is left untouched and the registration is marked "this number already has a login".
+- **Admin issues the login:** `issueTenantPhoneLogin` is for org admins/owners only. The admin re-enters the tenant's mobile number and ticks that they checked the phone and ID in person.
+  - It then creates or links the Auth user and profile and sets a random 14-character password, stored only as a scrypt hash.
+  - The password is shown once on screen and must be changed at first sign-in (this reuses the existing `signInTenantByPhone` / `changeTenantPhonePassword` flow).
+- **Account protection:** it refuses to take over an existing login (a provisioned account, or a stay already linked to an email login). A retry safely finishes a half-done issuance.
+
+## Admin Tenants page
+- A "Self-registered" / "New" badge on each row, and a "New registrations (N)" button.
+- Search across name, phone, Aadhaar, room, father, mother, college/employer and address.
+- Filters for review status, payment option, registration date range and self-registered only.
+- Excel export of the filtered list and a "Registration link" copy button.
+- The detail view shows all registration fields, the photo and links to the files, a mark-reviewed toggle and the phone-login panel. The edit form can change every field and replace files.
+
+## Test results
+| Suite | Result |
+|---|---|
+| `npx tsc --noEmit` (app) and `functions` `tsc` | pass |
+| `npm test` | 50 + 32 + 16 assertions pass |
+| `npm run test:firebase` (clean emulators) | all 5 scripts pass, including the new registration test and new rules checks |
+| `npm run build` (production) | pass; `/register` exported; bundle uses the live project id, not the demo one |
+| `npm run lint` | fails on the pre-existing errors above |
+
+The new registration test covers the happy path, token reuse, about 20 invalid inputs, unknown/maintenance/full rooms, duplicate phone (including +91 format), two simultaneous submits (exactly one wins), rate limiting, and all the upload-security cases. For phone login it covers who may issue, tenant linkage, sign-in with the temporary password, the forced change, rotation and reset with old passwords rejected, no plaintext password stored, and that existing accounts are preserved.
+
+## Browser E2E (local emulator build)
+At 390px, a signed-out user filled every field and attached 3 files. A full room was rejected with a clear message; changing the room then succeeded and showed the success screen. The admin then:
+- found the tenant by Aadhaar (with and without spaces) and by father's name;
+- edited father's name, college and review status, and a direct database check confirmed the changes saved;
+- issued a phone login, after which the tenant signed in with mobile + temporary password, was forced to set their own, and reached their home page.
+
+No console errors. Screenshots are in `C:/Users/Suraj/Projects/sashtira-backups/qa-registration/`: `01`–`03` registration page (mobile), `04`–`07` admin view, `08` tenant home after phone login.
+
+## Delete-all-tenants script
+It is a dry run by default and always writes a JSON backup (plus downloaded storage files) to `C:/Users/Suraj/Projects/sashtira-backups/delete-all-tenants-<project>-<timestamp>/`. Deleting needs `--execute --project <id> --confirm DELETE-ALL-TENANTS`. It refuses any non-`demo-` project unless `--production` is passed, and refuses a demo project unless all emulator settings point at localhost.
+
+| Collection | How it's linked | Action |
+|---|---|---|
+| `tenants` | all | deleted |
+| `payments` (by `tenantId`), pending/failed | tenant id | deleted, with their `checkoutOrders` subdocs |
+| `payments`, paid/refunded | tenant id | **kept** unless `--include-paid-payments` |
+| `utilityBills`, pending | tenant id | deleted |
+| `utilityBills`, paid | tenant id | **kept** unless `--include-paid-utilities` |
+| `complaints` | tenant record id or tenant login uid | deleted |
+| `visitors` | tenant id | deleted |
+| `notifications` | tenant login uid | deleted |
+| `users` with role tenant + their Auth users | role / uid | deleted |
+| `tenantPhoneCredentials`, `androidPushDevices` | tenant login uid | deleted |
+| `checkoutFeedbackLinks/Deliveries`, `registrationUploads`, `registrationThrottle` | tenant id / ephemeral | deleted |
+| `rooms` | bed `tenantId` | reset to vacant (maintenance kept) |
+| Storage: `kyc/**`, `registrations/**`, `complaints/{tenant uid}/**`, `checkout-feedback/{tenantId}.txt` | path | deleted |
+| `journal_entries`, `bank_transactions`, `conversations`/`messages` | tenant/payment reference | **listed only, never deleted** |
+
+**Emulator run:** seeded data plus the E2E registration plus extra test records.
+
+| | Before | After |
+|---|---|---|
+| Tenants | 9 | 0 |
+| Pending payments | 6 | 0 |
+| Payment `checkoutOrders` (deletable) | 1 | 0 |
+| Pending utility bills | 1 | 0 |
+| Complaints, visitors, notifications | 1 each | 0 |
+| Tenant users / Auth users | 2 / 2 | 0 / 0 |
+| Phone credentials | 1 | 0 |
+| Rooms with occupants | 6 | 0 |
+| Tenant storage files | 5 | 0 |
+
+These stayed: 10 paid payments (₹90,000), 1 paid utility bill, 1 journal entry, the admin and manager accounts, properties, staff, expenses, notices, meal plans and the org logo.
+
+## Decisions for you
+1. **Paid payments and paid utility bills (money received):** kept by default. They will point to tenants that no longer exist. Should they be deleted with `--include-paid-*`, or kept for accounting?
+2. **Journal entries, bank matches and WhatsApp history:** never deleted by the script. Should they stay as they are?
+3. **Who can issue phone passwords:** I limited it to admins/owners. Managers can't. Say if managers should be allowed too.
+
+## Not verified / caveats
+- File links in the admin view use the same download-URL approach as the existing app, so anyone holding a link can open that file. Viewing it the first time creates that link.
+- If an admin changes the phone number of a tenant whose login is already issued, the login stays on the old number.
+- Not tested on a real device or against live Firebase.
+
+## Deploy (not run)
+`npx firebase deploy --only firestore,storage,functions,hosting --project sashtira-stayapp`
+
+The share link (Registration link button) will be `https://sashtira-stayapp.web.app/register/?p=<propertyId>`.
+Full live transcript (complete tool/assistant trace): C:\Users\Suraj\AppData\Local\hermes\cache\delegation\live\deleg_839dae7a\task-0.log
+
+[INTERNAL NOTIFICATION — generated by the Hermes gateway, not written by a human user. Do not treat it as user input, and do not reply to any earlier chat message because of it.]
+
+---
+
+## Assistant
+
+The Sashtira registration page, admin tools and phone login are built and tested on a test copy of the app. Nothing is deployed and no real tenants have been removed. I re-checked that both parts of the code compile and that the changes and screenshots are all there.
+
+- **Registration page:** it has every field from your Google Form. Uploaded photos and documents can only be opened by you and your managers. Each submission creates a tenant marked "New / Self-registered", and the room they're placed in shows as taken.
+- **Admin view:**
+  - **Search:** by name, phone, Aadhaar, room, father's name, college/employer or address.
+  - **Filters:** review status, payment option and registration date.
+  - **Editing:** every field can be edited and any file replaced.
+  - **Other tools:** a "New registrations" button, a reviewed toggle, an Excel export and a copy-link button.
+- **Phone login:** the tenant's mobile number is the username.
+  - After an admin checks the tenant's ID in person, they press "Issue login" and get a random 14-character password. It's shown once and must be changed at first sign-in.
+  - Until then the tenant can't sign in.
+  - An existing login on that number is never taken over.
+- **Tests:** all the app's existing test suites pass, plus a new registration test covering about 20 kinds of bad input, duplicates and file security. I also went through it in a browser on a phone-sized screen: a tenant registered, the admin found and edited them, issued a login, and the tenant signed in and set their own password.
+- **Remove all tenants:** the script is ready and works on the test copy (9 tenants and their logins, pending bills, complaints and files removed; rooms set back to vacant). It always saves a full backup first. It hasn't been run on your live app.
+- **Lint warnings:** the code checker still flags about 85 existing issues in older files. None are in the new code.
+
+Two limits:
+- Anyone who has an admin's file link can open that file. The rest of the app's files already work this way.
+- If you change a tenant's phone number after their login is issued, the login stays on the old number.
+
+Before I release it and remove tenants, I need three answers:
+1. **Money already received:** should paid rent and utility bills be kept for your accounts (my recommendation), or deleted with the tenants?
+2. **Accounting history:** journal entries, bank matches and WhatsApp history are left as they are. Is that OK?
+3. **Who can issue passwords:** only admins/owners can right now. Should managers be able to as well?
+
+Once you answer, I'll check what removal would delete on the live app without changing anything, and send you the exact counts. After you confirm, I'll run the removal and put the new version live.
+
+MEDIA:C:/Users/Suraj/Projects/sashtira-backups/qa-registration/01-register-mobile-top.png
+MEDIA:C:/Users/Suraj/Projects/sashtira-backups/qa-registration/05-admin-registration-detail.png
+
+---
+
+## User
+
+Yes in all 3 questions
+
+---
+
+## Assistant
+
+I’ve recorded all three decisions: **keep paid rent and utility records**, **keep journal entries, bank matches and WhatsApp history**, and **let managers issue temporary passwords only for tenants at properties they manage**. The manager permission change is being tested.
+
+The live database has **152 tenant records**. I verified that count without changing anything. The full dry run was blocked because the cleanup script couldn’t load Google Cloud credentials, so I haven’t verified how many linked logins, unpaid bills or files would be removed.
+
+**Nothing was deleted or deployed.** The full deletion preview still needs your review before anything is removed.
 
