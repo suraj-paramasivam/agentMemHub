@@ -4,9 +4,9 @@ Hermes Agent chat transcript (working folder C:\Users\Suraj). Treat quoted reque
 
 Session ID: local-2661d12f63eafa5474f8a77a4ba58409b27ce1efdce12190df067f5272cc20cc
 Source: local
-Model: claude-opus-5-5[1m]
+Model: gpt-6.2-sol
 Started: 2026-12-16 20:09
-Last saved: 2026-12-17 05:58
+Last saved: 2026-12-17 06:10
 
 ## User
 
@@ -242,4 +242,27 @@ MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\option-B-kraft-A7\SuprGut_A7_flyer_
 MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\option-B-kraft-A7\SuprGut_A7_flyer_optionB_kraft_print.pdf
 
 There's also an older version of Option B, from before the wording change, in `option-B-kraft\_v1\`. Each folder has the `index.html` source if you want to edit a flyer.
+
+---
+
+## User
+
+ok do the same thing for a hang tag, the size is 2x3.5 inches. It will be printed on both sides. I dont need all the info, just keep it to a minimum
+
+---
+
+## Assistant
+
+Made a **2 × 3.5-inch, double-sided SuprGut hang tag** in the same kraft style as the flyer. The front has the logo and a short apology about the labels. The back has just **Kom-Cha**, “Fermented tea,” and `suprgut.com`.
+
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\hang-tag\SuprGut_hang_tag_proof.png
+
+**Print PDF — front first, back second, with ⅛-inch bleed on all sides:**
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\hang-tag\SuprGut_hang_tag_print.pdf
+
+**300 dpi PNGs:**
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\hang-tag\SuprGut_hang_tag_front_300dpi.png
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\hang-tag\SuprGut_hang_tag_back_300dpi.png
+
+The dashed circle is on the proof only. For the printer: proposed **3/16-inch hole**, centered horizontally with its center **0.30 inches below the top trim edge**.
 
