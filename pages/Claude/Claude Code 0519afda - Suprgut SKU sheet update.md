@@ -3,7 +3,7 @@
 Historical Claude Code transcript (project folder C:\Suraj\Work\Playground\All_Claude_Code_Misc). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 0519afda-df8c-410a-953f-d07ff4ce4bb2
-Last saved: 2026-12-16 22:30
+Last saved: 2026-12-17 05:38
 
 ## User
 
@@ -699,4 +699,55 @@ Your ad, **"The 3 PM Power Cut"**, is finished: 30 seconds, vertical 1080×1920,
 Files are in `C:\Suraj\Work\Playground\suprgut-powercut-film`:
 - `SuprGut_3PM_Power_Cut_9x16.mp4` (81 MB, best quality, for uploading)
 - `SuprGut_3PM_Power_Cut_9x16_share.mp4` (18 MB, for WhatsApp or email)
+
+---
+
+## User
+
+give me a caption for this, that can be used on instagram. Add hash tags  as well
+
+---
+
+## Assistant
+
+```text
+3 PM. And… there goes the power. 🔌
+
+We blame the meeting. But have you checked on your gut?
+
+Trillions of microbes work down there, and fibre is what keeps them busy. They turn it into fuel for the cells that line your gut. No fibre at lunch? Not much to do. 😴
+
+So tomorrow, send something down:
+🍌 Bananas
+🥣 Oats
+🫘 Beans
+🥬 Greens
+
+Eat your fibre. Sip something fermented. 💚
+SuprGut Kom-Cha | suprgut.com
+
+Tag the colleague who goes offline at 3 PM sharp. 👇
+
+General information, not medical advice.
+
+#SuprGut #KomCha #Kombucha #GutHealth #3PMSlump #EatMoreFibre #GutMicrobiome #FermentedFoods #HealthyIndia #OfficeLife
+```
+
+The first line is the hook, since Instagram cuts off the rest behind "more". The caption keeps to the same claims as the video, so it doesn't say Kom-Cha gives you energy.
+
+**Shorter version:**
+
+```text
+3 PM. And… there goes the power. 🔌
+
+We blame the meeting. Your gut microbes blame lunch.
+
+Eat your fibre. Sip something fermented. 💚
+
+Tag your 3 PM casualty. 👇
+
+#SuprGut #KomCha #Kombucha #GutHealth #3PMSlump
+```
+
+If an influencer posts it, have them tag your account and turn on Instagram's paid partnership label. They should also add #ad if they're being paid or getting free product.
 

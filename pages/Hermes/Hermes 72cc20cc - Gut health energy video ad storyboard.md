@@ -6,7 +6,7 @@ Session ID: local-2661d12f63eafa5474f8a77a4ba58409b27ce1efdce12190df067f5272cc20
 Source: local
 Model: claude-opus-5-5[1m]
 Started: 2026-12-16 20:09
-Last saved: 2026-12-16 20:45
+Last saved: 2026-12-17 05:58
 
 ## User
 
@@ -210,4 +210,36 @@ Files are in `C:\Users\Suraj\Projects\gut-energy-ad\`:
 - `render_all.sh`
 - `audio\mix.wav`
 - `previews\final_sheet.png`
+
+---
+
+## User
+
+find out where I created a flyer for suprgut. check memoryhub and pull those images
+
+---
+
+## Assistant
+
+According to MemoryHub, you made the SuprGut flyer in a **Claude Code session on 7 Dec** (project folder `LiftFlex`, transcript "Gut health and sleep reel"). It was the insert for the 4-pack, with an apology note about the can labels. You updated it on **14 Dec** in the "Suprgut SKU sheet update" session, which also added the A7 size.
+
+All the files are in `C:\Suraj\Work\Playground\suprgut-flyer\`.
+
+**Option A: cream paper, handwritten-letter look (DL, 7 Dec)**
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\preview_both_sides.png
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\preview_sideA_apology.png
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\preview_sideB_brand.png
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\SuprGut_DL_flyer_print.pdf
+
+**Option B: kraft paper, typewriter look (DL, latest wording from 14 Dec)**
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\option-B-kraft\SuprGut_DL_flyer_front_300dpi.png
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\option-B-kraft\SuprGut_DL_flyer_back_300dpi.png
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\option-B-kraft\SuprGut_DL_flyer_optionB_kraft_print.pdf
+
+**Option B at A7 size (14 Dec)**
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\option-B-kraft-A7\SuprGut_A7_flyer_front_300dpi.png
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\option-B-kraft-A7\SuprGut_A7_flyer_back_300dpi.png
+MEDIA:C:\Suraj\Work\Playground\suprgut-flyer\option-B-kraft-A7\SuprGut_A7_flyer_optionB_kraft_print.pdf
+
+There's also an older version of Option B, from before the wording change, in `option-B-kraft\_v1\`. Each folder has the `index.html` source if you want to edit a flyer.
 
