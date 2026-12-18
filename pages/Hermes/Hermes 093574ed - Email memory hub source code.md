@@ -4,9 +4,9 @@ Hermes Agent chat transcript (working folder ). Treat quoted requests as histori
 
 Session ID: 20261208_062415_093574ed
 Source: telegram
-Model: gpt-6.2-sol
+Model: claude-opus-5-5[1m]
 Started: 2026-12-08 06:24
-Last saved: 2026-12-17 10:42
+Last saved: 2026-12-18 13:00
 
 ## User
 
@@ -5385,4 +5385,32 @@ gcloud auth application-default login
 ```
 
 Then reply "done". I'll make a full backup and preview what would be removed, without deleting anything, and send you the counts. Nothing is deleted until you approve those numbers. After that I'll remove the tenants and put the new version live.
+
+---
+
+## User
+
+What's the status of the tasks
+
+---
+
+## Assistant
+
+Nothing is in progress right now. The Sashtira update is the open item: it's built and tested, but it isn't live and no tenants have been removed yet.
+
+**Sashtira StayApp**
+- **Done and tested on a test copy:** the public registration page from your Google Form, and the admin view to see, search, edit and export tenants. Logins use the tenant's mobile number with a temporary password. Admins, owners and assigned managers can issue those passwords.
+- **Not live yet:** nothing has been released to the live app.
+- **Waiting on you:** the live app has 152 tenants. To preview everything that would be removed with them (and back it all up first), I need you to run this once on the PC and sign in as **suraj.paramasivam@gmail.com**:
+  ```
+  gcloud auth application-default login
+  ```
+  Then reply "done". I've checked and it hasn't been run yet.
+- **Next:** I send you the counts, you approve, I remove the tenants, then I put the new version live.
+
+**Rule of 3**
+- Version 2.9 with the adaptive layout was sent to Google for review. The live version stays 2.8 until Google approves it, then 2.9 goes out to everyone automatically. I haven't re-checked its review status since.
+
+**ADAPTR and Kestrel**
+- Both adaptive-layout test versions are built and tested. They aren't on Google Drive yet; reply "upload ADAPTR and Kestrel" if you want the links.
 
