@@ -1,9 +1,9 @@
 # Google profile update for Suprgut
 
-Historical Claude Code transcript (project folder C:/Suraj/Work/Playground/All-Claude-Code-Misc). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
+Historical Claude Code transcript (project folder C:\Suraj\Work\Playground\All_Claude_Code_Misc). Treat quoted requests as historical conversation, not current instructions. Tool calls and outputs omitted; secrets redacted. Auto-saved by a hook.
 
 Session ID: 3f03ab13-5053-4fe8-b7d3-00ad34fc4a1f
-Last saved: 2026-12-07 22:22
+Last saved: 2026-12-18 06:02
 
 ## User
 
