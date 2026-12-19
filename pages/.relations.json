@@ -17,6 +17,18 @@
       "b": "MemoryHub v0.4 folders and token metrics",
       "kind": "same project",
       "reason": ""
+    },
+    {
+      "a": "Codex - Gut Energy Reel",
+      "b": "Hermes 72cc20cc - Gut health energy video ad storyboard",
+      "kind": "related",
+      "reason": "Related gut-and-energy videos. This note covers the separately produced 60-second Ravi storyboard."
+    },
+    {
+      "a": "Codex - Gut Energy Indian English Re-export",
+      "b": "Codex - Gut Energy Reel",
+      "kind": "continues",
+      "reason": "Replaces the narration while preserving the original edit and sound design."
     }
   ]
 }
