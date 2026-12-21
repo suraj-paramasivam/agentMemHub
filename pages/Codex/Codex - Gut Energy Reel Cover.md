@@ -1,0 +1,1 @@
+Made Gut-Energy-Reel-Cover.png in C:/Suraj/Work/Playground/suprgut-reels/gut-energy. 1080x1920 PNG reuses Ravi and the one-percent battery from render.py, with the headline Why am I still at 1%? Final caption uses the lunch joke, the 2 a.m. reveal, and the storyboard's phone-down question. No additional medical claims or posting.

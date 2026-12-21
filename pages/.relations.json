@@ -29,6 +29,18 @@
       "b": "Codex - Gut Energy Reel",
       "kind": "continues",
       "reason": "Replaces the narration while preserving the original edit and sound design."
+    },
+    {
+      "a": "Codex - Gut Energy Clean Export",
+      "b": "Codex - Gut Energy Indian English Re-export",
+      "kind": "continues",
+      "reason": ""
+    },
+    {
+      "a": "Codex - Gut Energy Reel Cover",
+      "b": "Codex - Gut Energy Clean Export",
+      "kind": "continues",
+      "reason": ""
     }
   ]
 }
